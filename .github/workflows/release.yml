@@ -43,42 +43,41 @@ jobs:
           npx cap sync android
 
       - name: Decode release keystore
-        run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n' | base64 -d > android/app/release.keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n' | base64 -d > android/app/release.keystore
 
       - name: Inject release signing config into android/app/build.gradle
         run: |
           python3 - << 'EOF'
           from pathlib import Path
-          import re
 
-          gradle_path = Path("android/app/build.gradle")
-          content = gradle_path.read_text(encoding="utf-8")
+          path = Path("android/app/build.gradle")
+          text = path.read_text(encoding="utf-8")
 
-          signing_block = """
-    signingConfigs {
-        release {
-            if (System.getenv("KEYSTORE_FILE")) {
-                storeFile file(System.getenv("KEYSTORE_FILE"))
-                storePassword System.getenv("KEYSTORE_PASSWORD")
-                keyAlias System.getenv("KEY_ALIAS")
-                keyPassword System.getenv("KEY_PASSWORD")
-            }
-        }
-    }
-"""
-
-          if "signingConfigs" not in content:
-              content = re.sub(r"buildTypes\s*\{", signing_block + "\n    buildTypes {", content, count=1)
-
-          content = re.sub(
-              r"(buildTypes\s*\{[\s\S]*?release\s*\{)",
-              r"\1\n            signingConfig signingConfigs.release",
-              content,
-              count=1,
+          signing_block = (
+              "    signingConfigs {\n"
+              "        release {\n"
+              "            if (System.getenv(\"KEYSTORE_FILE\")) {\n"
+              "                storeFile file(System.getenv(\"KEYSTORE_FILE\"))\n"
+              "                storePassword System.getenv(\"KEYSTORE_PASSWORD\")\n"
+              "                keyAlias System.getenv(\"KEY_ALIAS\")\n"
+              "                keyPassword System.getenv(\"KEY_PASSWORD\")\n"
+              "            }\n"
+              "        }\n"
+              "    }\n\n"
+              "    buildTypes {"
           )
 
-          gradle_path.write_text(content, encoding="utf-8")
+          if "signingConfigs {" not in text and "buildTypes {" in text:
+              text = text.replace("buildTypes {", signing_block, 1)
+
+          if "release {" in text and "signingConfig signingConfigs.release" not in text:
+              text = text.replace(
+                  "release {",
+                  "release {\n            signingConfig signingConfigs.release",
+                  1,
+              )
+
+          path.write_text(text, encoding="utf-8")
           EOF
 
       - name: Assemble signed release APK
