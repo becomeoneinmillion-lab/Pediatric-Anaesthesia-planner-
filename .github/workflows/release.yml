@@ -57,33 +57,55 @@ jobs:
           from pathlib import Path
 
           path = Path("android/app/build.gradle")
-          text = path.read_text(encoding="utf-8")
+          lines = path.read_text(encoding="utf-8").splitlines()
 
-          signing_block = (
-              "    signingConfigs {\n"
-              "        release {\n"
-              "            if (System.getenv(\"KEYSTORE_FILE\")) {\n"
-              "                storeFile file(System.getenv(\"KEYSTORE_FILE\"))\n"
-              "                storePassword System.getenv(\"KEYSTORE_PASSWORD\")\n"
-              "                keyAlias System.getenv(\"KEY_ALIAS\")\n"
-              "                keyPassword System.getenv(\"KEY_PASSWORD\")\n"
-              "            }\n"
-              "        }\n"
-              "    }\n\n"
-              "    buildTypes {"
-          )
+          signing_block = [
+              "    signingConfigs {",
+              "        release {",
+              "            if (System.getenv(\"KEYSTORE_FILE\")) {",
+              "                storeFile file(System.getenv(\"KEYSTORE_FILE\"))",
+              "                storePassword System.getenv(\"KEYSTORE_PASSWORD\")",
+              "                keyAlias System.getenv(\"KEY_ALIAS\")",
+              "                keyPassword System.getenv(\"KEY_PASSWORD\")",
+              "            }",
+              "        }",
+              "    }",
+          ]
 
-          if "signingConfigs {" not in text and "buildTypes {" in text:
-              text = text.replace("buildTypes {", signing_block, 1)
+          out = []
+          in_build_types = False
+          brace_depth = 0
+          signing_added = False
+          release_signing_set = False
 
-          if "release {" in text and "signingConfig signingConfigs.release" not in text:
-              text = text.replace(
-                  "release {",
-                  "release {\n            signingConfig signingConfigs.release",
-                  1,
-              )
+          for line in lines:
+              stripped = line.strip()
 
-          path.write_text(text, encoding="utf-8")
+              if not signing_added and stripped.startswith("buildTypes") and "{" in stripped:
+                  out.extend(signing_block)
+                  signing_added = True
+
+              if not in_build_types and stripped.startswith("buildTypes") and "{" in stripped:
+                  in_build_types = True
+                  brace_depth = line.count("{") - line.count("}")
+                  out.append(line)
+                  continue
+
+              if in_build_types:
+                  if not release_signing_set and stripped.startswith("release") and "{" in stripped:
+                      out.append(line)
+                      out.append("            signingConfig signingConfigs.release")
+                      release_signing_set = True
+                      brace_depth += line.count("{") - line.count("}")
+                      continue
+
+                  brace_depth += line.count("{") - line.count("}")
+                  if brace_depth <= 0:
+                      in_build_types = False
+
+              out.append(line)
+
+          path.write_text("\n".join(out) + "\n", encoding="utf-8")
           EOF
 
       - name: Assemble signed release APK
