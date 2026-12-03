@@ -1,6 +1,6 @@
 {
-  "name": "Pediatric Anaesthesia Planner",
-  "short_name": "PediPlanner",
+  "name": "Anaesthesia Planner",
+  "short_name": "NKPlanner",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",
