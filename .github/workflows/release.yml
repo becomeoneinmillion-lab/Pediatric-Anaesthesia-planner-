@@ -31,6 +31,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle
 
       - name: Prepare web assets and add Android platform
         run: |
@@ -117,7 +118,16 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleRelease
+          for attempt in 1 2 3; do
+            if ./gradlew assembleRelease; then
+              break
+            fi
+            echo "Gradle build failed on attempt $attempt, retrying in 15s..."
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep 15
+          done
 
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v3
