@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Pediatric Anaesthesia Planner</title>
+<title>Anaesthesia planner</title>
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,14 +13,15 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:75px}
 header{background:#fff;border-bottom:1px solid var(--border);padding:10px 14px;position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
-header h1{font-size:0.92rem;font-weight:700;color:var(--prim)}
+header h1{font-size:0.95rem;font-weight:700;color:var(--prim)}
 #hdrDoc{font-size:0.75rem;font-weight:600;color:#16a34a;display:none;margin-top:2px}
 .badge{font-size:0.72rem;background:#e0f2fe;border:1px solid #bae6fd;padding:3px 8px;border-radius:10px;color:#0369a1;font-weight:700}
-main{padding:10px;max-width:550px;margin:auto}
+main{padding:10px;max-width:560px;margin:auto}
 .tab{display:none}.tab.active{display:block}
 .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,0.03)}
 .ctitle{font-size:0.75rem;font-weight:700;color:var(--mut);text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .ig{margin-bottom:8px}
 label{display:block;font-size:0.75rem;font-weight:600;margin-bottom:3px;color:#334155}
 
@@ -46,17 +47,17 @@ input:hover, select:hover, input:active, select:active, input:focus, select:focu
 .btn-gray{background:#64748b;color:#fff;border:none;padding:5px 10px;border-radius:5px;font-size:0.72rem;cursor:pointer;font-weight:600}
 .btn-red{background:#ef4444;color:#fff;border:none;padding:5px 10px;border-radius:5px;font-size:0.72rem;cursor:pointer;font-weight:600}
 
-/* Category Toggle Buttons */
 .cat-btn{
   background:transparent;
   border:1.5px solid #cbd5e1;
   color:#334155;
-  padding:9px;
+  padding:8px 6px;
   border-radius:6px;
-  font-size:0.78rem;
+  font-size:0.74rem;
   font-weight:700;
   cursor:pointer;
   transition:all 0.2s ease;
+  text-align:center;
 }
 .cat-btn.active{
   border-color:#0284c7;
@@ -70,14 +71,77 @@ input:hover, select:hover, input:active, select:active, input:focus, select:focu
 .pgrid{display:flex;flex-wrap:wrap;gap:6px}
 .pill{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:6px 10px;border-radius:16px;font-size:0.75rem;cursor:pointer;user-select:none}
 .pill.sel{background:var(--prim);border-color:var(--prim);color:#fff;font-weight:700;box-shadow:0 2px 4px rgba(2,132,199,0.3)}
+
+/* Inline & panel per-drug dose type selector on Input tab */
+.drug-config-box{
+  margin-top:8px;
+  padding:8px;
+  background:#ffffff;
+  border:1px solid #bae6fd;
+  border-radius:8px;
+}
+.drug-config-item{
+  padding:7px 8px;
+  border:1px solid #e2e8f0;
+  border-radius:6px;
+  background:#f8fafc;
+  margin-bottom:6px;
+}
+.drug-config-item:last-child{margin-bottom:0}
+.drug-config-title{
+  font-size:0.75rem;
+  font-weight:800;
+  color:#0369a1;
+  margin-bottom:5px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.dtype-grid{display:flex;flex-wrap:wrap;gap:5px}
+.dtype-chip{
+  font-size:0.68rem;
+  padding:4px 8px;
+  border-radius:12px;
+  border:1px solid #cbd5e1;
+  background:#fff;
+  color:#475569;
+  cursor:pointer;
+  user-select:none;
+}
+.dtype-chip.on{
+  background:#0369a1;
+  border-color:#0369a1;
+  color:#fff;
+  font-weight:700;
+}
+
+.obesity-box{
+  background:#fffbeb;
+  border:1.5px solid #f59e0b;
+  border-radius:8px;
+  padding:9px;
+  margin-bottom:8px;
+}
+.scalar-chip{
+  font-size:0.7rem;
+  padding:4px 8px;
+  border-radius:6px;
+  border:1px solid #d97706;
+  background:#fff;
+  color:#92400e;
+  cursor:pointer;
+  font-weight:600;
+}
+.scalar-chip.on{background:#d97706;color:#fff}
+
 .row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f1f5f9}
 .row:last-child{border:none}
 .lbl{font-size:0.8rem;color:var(--mut)}
 .val{font-size:0.88rem;font-weight:700;color:var(--txt);text-align:right}
 .sub-formula{font-size:0.68rem;color:#0284c7;display:block;margin-top:2px}
+.ml-tag{font-size:0.72rem;font-weight:700;color:#059669;display:block;margin-top:2px}
 .badge-c{display:inline-block;padding:2px 6px;border-radius:4px;font-size:0.7rem;font-weight:700;margin-left:4px;border:1px solid rgba(0,0,0,0.1)}
 
-/* Drug Cards & 2-Column Induction/Maintenance Grid */
 .dcard{background:#fff;border:1px solid var(--border);border-radius:6px;padding:8px 10px;margin-bottom:6px;border-left:4px solid #cbd5e1}
 .dcard.sel{border-left-color:var(--prim);background:#f0f9ff}
 .dhdr{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
@@ -95,46 +159,47 @@ input:hover, select:hover, input:active, select:active, input:focus, select:focu
   border-radius:5px;
   padding:6px;
 }
-.dcard.sel .im-col{
-  background:#ffffff;
-  border-color:#bae6fd;
-}
-.im-title{
-  font-size:0.65rem;
-  font-weight:800;
-  text-transform:uppercase;
-  color:var(--prim);
-  margin-bottom:3px;
-  letter-spacing:0.3px;
-}
-.im-body{
-  font-size:0.72rem;
-  color:#1e293b;
-  line-height:1.35;
-}
+.dcard.sel .im-col{background:#ffffff;border-color:#bae6fd}
+.im-title{font-size:0.65rem;font-weight:800;text-transform:uppercase;color:var(--prim);margin-bottom:3px;letter-spacing:0.3px}
+.im-body{font-size:0.72rem;color:#1e293b;line-height:1.35}
 .sec-banner{
   font-size:0.74rem;
   font-weight:800;
   text-transform:uppercase;
   letter-spacing:0.4px;
-  padding:6px 10px;
+  padding:8px 10px;
   border-radius:6px;
   margin:8px 0 8px;
 }
-.sec-chosen{
-  background:#e0f2fe;
-  color:#0369a1;
-  border:1px solid #bae6fd;
-}
-.sec-unchosen{
+.sec-chosen{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd}
+.sec-unchosen-btn{
+  width:100%;
+  text-align:left;
   background:#f1f5f9;
-  color:#475569;
+  color:#334155;
   border:1px solid #cbd5e1;
-  margin-top:14px;
+  margin-top:12px;
+  margin-bottom:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
 }
 
 .emg{border-left:4px solid var(--danger);background:#fef2f2;border:1px solid #fecaca;border-left-width:4px;border-radius:6px;padding:9px;margin-bottom:8px}
 .emg-sub{background:#ffffff;border:1px solid #fed7d7;border-radius:4px;padding:6px;margin-top:4px;font-size:0.74rem;color:#7f1d1d;line-height:1.35}
+.prep-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f1f5f9}
+.prep-row:last-child{border:none}
+.toggle-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#f0f9ff;
+  border:1px solid #bae6fd;
+  padding:8px 10px;
+  border-radius:8px;
+  margin-bottom:8px;
+}
 nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(6,1fr);z-index:100;box-shadow:0 -1px 4px rgba(0,0,0,0.03)}
 .nbtn{background:none;border:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;gap:2px;cursor:pointer}
 .nbtn.active{color:var(--prim)}
@@ -144,7 +209,7 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
 
 <header>
   <div>
-    <h1>Pediatric Anaesthesia Planner</h1>
+    <h1>Anaesthesia planner</h1>
     <div id="hdrDoc">👨‍⚕️ <span id="hdrDocName"></span></div>
   </div>
   <div id="sumBadge" class="badge">--</div>
@@ -158,7 +223,7 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
         <span>Patient Demographics</span>
         <button class="btn-red" type="button" onclick="resetPatientInputs()">🔄 Reset Patient</button>
       </div>
-      
+
       <div class="ig">
         <label>Sex</label>
         <div class="pgrid">
@@ -168,14 +233,15 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
       </div>
 
       <div class="ctitle" style="margin-top:10px">Patient Category</div>
-      <div class="g2" style="margin-bottom:8px">
+      <div class="g3" style="margin-bottom:8px">
         <button type="button" class="cat-btn active" id="btnChild" onclick="setCat('child')">1. Child</button>
         <button type="button" class="cat-btn" id="btnInfant" onclick="setCat('infant')">2. Infant / Neonate</button>
+        <button type="button" class="cat-btn" id="btnAdult" onclick="setCat('adult')">3. Adult</button>
       </div>
 
       <div id="boxYears" class="ig">
-        <label for="ay">Age (Years)</label>
-        <input type="number" id="ay" min="1" max="18" step="0.5" placeholder="e.g. 4" oninput="calc()">
+        <label for="ay" id="lblAgeYrs">Age (Years)</label>
+        <input type="number" id="ay" min="1" max="110" step="0.5" placeholder="e.g. 4" oninput="calc()">
       </div>
 
       <div id="boxMonths" style="display:none">
@@ -195,33 +261,71 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
       <div class="ig">
         <div style="display:flex;justify-content:space-between;margin-bottom:3px">
           <label for="wt">Weight (kg)</label>
-          <button class="btn-sm" type="button" onclick="estWeight()">Estimate Wt</button>
+          <button class="btn-sm" type="button" id="btnEstWt" onclick="estWeight()">Estimate Wt</button>
         </div>
-        <input type="number" id="wt" min="0.5" max="100" step="0.1" placeholder="Enter weight in kg" oninput="calc()">
+        <input type="number" id="wt" min="0.5" max="350" step="0.1" placeholder="Enter weight in kg" oninput="calc()">
+      </div>
+
+      <!-- Adult Height & BMI / Obesity Weight Scalars -->
+      <div id="boxAdultExtra" style="display:none">
+        <div class="ig">
+          <label for="ht">Height (cm) — Optional for BMI & PBW</label>
+          <input type="number" id="ht" min="100" max="230" step="0.5" placeholder="e.g. 170" oninput="calc()">
+        </div>
+        <div id="bmiSummary" style="font-size:0.74rem;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;padding:7px 9px;border-radius:6px;margin-bottom:8px;line-height:1.4">
+          Estimated Height & BMI: --
+        </div>
+
+        <div id="obesityScalarsBox" class="obesity-box" style="display:none">
+          <div style="font-size:0.74rem;font-weight:800;color:#92400e;margin-bottom:4px">
+            Obesity Dosing Scalars (WHO BMI ≥ 30 kg/m²)
+          </div>
+          <div id="scalarMetrics" style="font-size:0.71rem;color:#78350f;margin-bottom:6px;line-height:1.35"></div>
+          <div style="font-size:0.69rem;font-weight:700;color:#92400e;margin-bottom:4px">Include weight scalars in dose calculation:</div>
+          <div class="pgrid" id="scalarChips">
+            <div class="scalar-chip on" data-sc="TBW" onclick="toggleScalar('TBW')">TBW</div>
+            <div class="scalar-chip on" data-sc="IBW" onclick="toggleScalar('IBW')">IBW (Broca)</div>
+            <div class="scalar-chip on" data-sc="LBW" onclick="toggleScalar('LBW')">LBW (Janmahasatian)</div>
+            <div class="scalar-chip on" data-sc="ABW" onclick="toggleScalar('ABW')">ABW</div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Available Drugs Pills Category-Wise -->
+    <!-- Master mL Toggle on Input Page -->
+    <div class="toggle-bar">
+      <div>
+        <div style="font-size:0.76rem;font-weight:700;color:#0369a1">Show Drug Volume (mL)</div>
+        <div style="font-size:0.67rem;color:#475569">Uses selected preparations from Settings</div>
+      </div>
+      <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer">
+        <input type="checkbox" id="chkShowMlInput" style="width:18px;height:18px" onchange="setShowMl(this.checked)">
+        <span style="font-size:0.75rem;font-weight:700;color:#0369a1">Enable mL</span>
+      </label>
+    </div>
+
+    <!-- Available Drugs Pills Category-Wise + Per-Drug Dose Type Config -->
     <div class="card">
-      <div class="ctitle">Select Available Drugs</div>
+      <div class="ctitle">Select Available Drugs & Dose Types</div>
       <div id="pillsContainer"></div>
+      <div id="selectedDrugDoseConfig"></div>
     </div>
   </section>
 
-  <!-- TAB 2: EQUIPMENT -->
+  <!-- TAB 2: EQUIPMENT & VITALS / FLUIDS -->
   <section id="t2" class="tab">
     <div class="card">
       <div class="ctitle">Airway Equipment</div>
       <div class="row"><span class="lbl">Face Mask</span><span class="val" id="eqM">--</span></div>
       <div class="row"><span class="lbl">Airway (OPA)</span><span class="val" id="eqA">--</span></div>
       <div class="row"><span class="lbl">Laryngoscope Blade</span><span class="val" id="eqB">--</span></div>
-      
-      <div class="row">
+
+      <div class="row" id="rowEttUncuffed">
         <div><span class="lbl">ETT Uncuffed (0.5 Step)</span><span class="sub-formula" id="subEu">Formula: (Age/4) + 4</span></div>
         <span class="val" id="eqEu" style="color:var(--prim);font-size:0.95rem">--</span>
       </div>
       <div class="row">
-        <div><span class="lbl">ETT Cuffed (0.5 Step)</span><span class="sub-formula" id="subEc">Formula: (Age/4) + 3.5</span></div>
+        <div><span class="lbl">ETT Cuffed</span><span class="sub-formula" id="subEc">Formula: (Age/4) + 3.5</span></div>
         <span class="val" id="eqEc" style="color:var(--prim);font-size:0.95rem">--</span>
       </div>
       <div class="row">
@@ -231,10 +335,25 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
     </div>
 
     <div class="card">
-      <div class="ctitle">Ventilator & Monitor</div>
-      <div class="row"><div><span class="lbl">VT (Tidal Volume)</span><span class="sub-formula">6 - 8 mL/kg</span></div><span class="val" id="eqVt">--</span></div>
-      <div class="row"><span class="lbl">Respiratory Rate (bpm)</span><span class="val" id="eqRr">--</span></div>
-      <div class="row"><div><span class="lbl">HR Max (Threshold)</span><span class="sub-formula" id="subHr">Formula: 220 - Age</span></div><span class="val" id="eqHr">--</span></div>
+      <div class="ctitle">Ventilator, Monitor & Fluids</div>
+      <div class="row">
+        <div>
+          <span class="lbl">VT (Tidal Volume)</span>
+          <span class="sub-formula" id="subVt">6 - 8 mL/kg PBW</span>
+        </div>
+        <span class="val" id="eqVt">--</span>
+      </div>
+      <div class="row" id="rowRr"><div><span class="lbl">Respiratory Rate (bpm)</span></div><span class="val" id="eqRr">--</span></div>
+      <div class="row" id="rowHr"><div><span class="lbl">HR Max (Threshold)</span><span class="sub-formula" id="subHr">Formula: 220 - Age</span></div><span class="val" id="eqHr">--</span></div>
+      <div class="row"><div><span class="lbl">Maintenance Fluid</span><span class="sub-formula">4-2-1 Rule (Holliday-Segar)</span></div><span class="val" id="eqFluid">--</span></div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">Vasopressor & Infusion Reference</div>
+      <div class="row"><div><div class="lbl" style="color:var(--txt);font-weight:700">Noradrenaline Infusion</div><small style="color:var(--mut)">0.02 – 0.5 mcg/kg/min IV</small></div><div class="val" id="infNad">--</div></div>
+      <div class="row"><div><div class="lbl" style="color:var(--txt);font-weight:700">Adrenaline Infusion</div><small style="color:var(--mut)">0.02 – 0.5 mcg/kg/min IV</small></div><div class="val" id="infAdr">--</div></div>
+      <div class="row"><div><div class="lbl" style="color:var(--txt);font-weight:700">Phenylephrine Bolus</div><small style="color:var(--mut)">1 – 2 mcg/kg IV (or 50–100 mcg adult)</small></div><div class="val" id="infPhe">--</div></div>
+      <div class="row"><div><div class="lbl" style="color:var(--txt);font-weight:700">Labetalol Bolus</div><small style="color:var(--mut)">0.2 – 0.5 mg/kg IV (max 20 mg/bolus)</small></div><div class="val" id="infLab">--</div></div>
     </div>
   </section>
 
@@ -253,7 +372,7 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
       <div class="row"><div><div class="lbl" style="color:var(--txt);font-weight:700">Bupivacaine Max</div><small style="color:var(--mut)">Max 2.0 mg/kg</small></div><div class="val" id="laBup">--</div></div>
       <div class="row"><div><div class="lbl" style="color:var(--txt);font-weight:700">Ropivacaine Max</div><small style="color:var(--mut)">Max 2.5 mg/kg</small></div><div class="val" id="laRop">--</div></div>
     </div>
-    <div class="card">
+    <div class="card" id="cardCaudal">
       <div class="ctitle">Caudal Block (0.25% Bupivacaine)</div>
       <div class="row"><div><div class="lbl">Lumbosacral</div><small style="color:var(--mut)">0.5 mL/kg</small></div><div class="val" id="cL">--</div></div>
       <div class="row"><div><div class="lbl">Thoracolumbar</div><small style="color:var(--mut)">1.0 mL/kg</small></div><div class="val" id="cT">--</div></div>
@@ -264,40 +383,30 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
   <!-- TAB 5: EMERGENCY & COMPLICATIONS -->
   <section id="t5" class="tab">
     <div class="ctitle" style="color:var(--danger);margin:4px 4px 8px">Emergency Drug Guidelines & Crisis Protocols</div>
-    
-    <!-- 1. Adrenaline Protocols -->
+
     <div class="emg">
       <div style="color:var(--danger);font-weight:800;font-size:0.86rem;margin-bottom:4px">1. ADRENALINE (EPINEPHRINE) CRISIS PROTOCOLS</div>
-      
-      <!-- Cardiac Arrest -->
       <div class="emg-sub">
         <strong>Cardiac Arrest (IV/IO):</strong> <span id="emgAdrCa" style="font-weight:800;color:var(--danger)">--</span><br>
         <em>Dose:</em> 10 mcg/kg (0.1 mL/kg of 1:10,000 dilution) every 3–5 min.<br>
         <em>Prep:</em> 1 mL ampoule (1:1,000 = 1 mg/mL) + 9 mL NS = 100 mcg/mL.
       </div>
-
-      <!-- Anaphylaxis -->
       <div class="emg-sub">
         <strong>Anaphylaxis:</strong><br>
-        • <u>IM Anterolateral Thigh:</u> <span id="emgAdrAnaIm" style="font-weight:800;color:var(--danger)">--</span> (10 mcg/kg of 1:1,000, 0.01 mL/kg; Max 0.3 mg child, 0.5 mg adolescent).<br>
+        • <u>IM Anterolateral Thigh:</u> <span id="emgAdrAnaIm" style="font-weight:800;color:var(--danger)">--</span> (10 mcg/kg of 1:1,000, 0.01 mL/kg; Max 0.3 mg child, 0.5 mg adult).<br>
         • <u>IV Refractory / Hypotension:</u> <span id="emgAdrAnaIv" style="font-weight:800;color:var(--danger)">--</span> (1 mcg/kg bolus = 0.1 mL/kg of 1:100,000 dilute solution).<br>
         • <u>Endotracheal (if no IV/IO):</u> <span id="emgAdrEt" style="font-weight:800;color:var(--danger)">--</span> (50–100 mcg/kg = 0.5–1.0 mL/kg of 1:10,000 followed by 5 mL flush).
       </div>
     </div>
 
-    <!-- 2. Acute Complications Management -->
     <div class="emg">
       <div style="color:var(--danger);font-weight:800;font-size:0.86rem;margin-bottom:4px">2. ACUTE INTRAOPERATIVE COMPLICATIONS</div>
-      
-      <!-- Laryngospasm -->
       <div class="emg-sub">
         <strong>Laryngospasm Protocol:</strong><br>
         1. 100% FiO2, CPAP + jaw thrust (Larson's notch pressure).<br>
         2. Propofol 0.5–1 mg/kg IV.<br>
         3. If persistent: <u>Succinylcholine:</u> <span id="emgLarynSux" style="font-weight:800;color:var(--danger)">--</span> (IV 1–2 mg/kg | IM 3–4 mg/kg with Atropine 0.02 mg/kg).
       </div>
-
-      <!-- Bronchospasm -->
       <div class="emg-sub">
         <strong>Severe Bronchospasm Protocol:</strong><br>
         1. Deepen anaesthesia (Sevoflurane / Propofol / Ketamine 1 mg/kg).<br>
@@ -305,8 +414,6 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
         3. <u>Hydrocortisone:</u> <span id="emgBronchoHydro" style="font-weight:800;color:var(--danger)">--</span> (4 mg/kg IV).<br>
         4. Refractory: Salbutamol IV 5 mcg/kg bolus or Adrenaline IV 1 mcg/kg.
       </div>
-
-      <!-- LAST -->
       <div class="emg-sub">
         <strong>Local Anaesthetic Systemic Toxicity (LAST):</strong><br>
         • Stop LA injection, secure airway with 100% O2, hyperventilate.<br>
@@ -314,7 +421,6 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
       </div>
     </div>
 
-    <!-- 3. Hemodynamic Emergency Doses -->
     <div class="emg">
       <div style="color:var(--danger);font-weight:800;font-size:0.86rem;margin-bottom:4px">3. CARDIOVASCULAR RESUSCITATION</div>
       <div class="row"><span class="lbl" style="color:#7f1d1d">Atropine (0.02 mg/kg, min 0.1 mg)</span><span class="val" id="emAtr" style="color:var(--danger)">--</span></div>
@@ -335,6 +441,22 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
       <button class="btn-sm" style="width:100%;padding:9px" type="button" onclick="saveDoc()">Save Profile</button>
     </div>
 
+    <!-- Master mL Display Toggle in Settings -->
+    <div class="card">
+      <div class="ctitle">Volume (mL) Display Master Control</div>
+      <label style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin:0">
+        <span style="font-size:0.8rem;font-weight:600">Show calculated mL alongside dose</span>
+        <input type="checkbox" id="chkShowMlSettings" style="width:18px;height:18px" onchange="setShowMl(this.checked)">
+      </label>
+    </div>
+
+    <!-- Local Formulary Preparations Selector -->
+    <div class="card">
+      <div class="ctitle">Local Preparations (Indian Formulary)</div>
+      <div style="font-size:0.7rem;color:var(--mut);margin-bottom:8px">Choose available ampoule/vial concentration & presentation per drug for mL calculation.</div>
+      <div id="prepSelectorList"></div>
+    </div>
+
     <!-- Add New Category -->
     <div class="card" style="border:1.5px dashed var(--prim);background:#f0fdf4">
       <div class="ctitle" style="color:#16a34a">+ Add New Drug Category</div>
@@ -342,7 +464,7 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
         <div class="ig"><label>Category Name</label><input type="text" id="newCatName" placeholder="e.g. Inotropes"></div>
         <div class="ig"><label>Theme Color</label><input type="color" id="newCatColor" value="#059669" style="height:38px;padding:2px"></div>
       </div>
-      <div class="ig"><label>Display Order (Tab 1 & 3 Location: 1, 2, 3...)</label><input type="number" id="newCatOrder" value="10" min="1"></div>
+      <div class="ig"><label>Display Order (Tab 1 & 3 Location: 1, 2, 3...)</label><input type="number" id="newCatOrder" value="11" min="1"></div>
       <button class="btn-sm" style="width:100%;padding:8px;background:#16a34a" type="button" onclick="addNewCategory()">Add Category</button>
     </div>
 
@@ -386,7 +508,7 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
 
     <!-- Editable Equipment Formulas -->
     <div class="card">
-      <div class="ctitle">Equipment & Monitor Formulas</div>
+      <div class="ctitle">Pediatric Equipment & Monitor Formulas</div>
       <div class="ig"><label>Uncuffed Tube Constant: (Age / 4) + X</label><input type="number" id="fEu" step="0.1"></div>
       <div class="ig"><label>Cuffed Tube Constant: (Age / 4) + X</label><input type="number" id="fEc" step="0.1"></div>
       <div class="ig"><label>ETT Depth Constant: (Age / 2) + X</label><input type="number" id="fEd" step="0.5"></div>
@@ -398,7 +520,7 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
     </div>
 
     <div style="font-size:0.72rem;color:#854d0e;background:#fefce8;border:1px solid #fef08a;padding:8px;border-radius:6px;line-height:1.4">
-      <strong>DISCLAIMER:</strong> Intraoperative cognitive reference tool only. Validate all calculations against standard hospital guidelines.
+      <strong>DISCLAIMER:</strong> Cognitive reference tool only. Verify exact concentration and label on physical vial/ampoule before clinical use.
     </div>
   </section>
 </main>
@@ -413,191 +535,404 @@ nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;border-to
 </nav>
 
 <script>
-// Updated Category Baseline incorporating JSON Pharmacology Database
+const FORMULARY_PREPS = {
+  Atropine: [
+    { id: "atr_06_1", label: "0.6 mg/mL (1 mL amp = 0.6 mg)", mgPerMl: 0.6 },
+    { id: "atr_06_2", label: "0.6 mg/mL (2 mL amp = 1.2 mg)", mgPerMl: 0.6 }
+  ],
+  Glycopyrollate: [
+    { id: "gly_02_1", label: "0.2 mg/mL (1 mL amp = 0.2 mg)", mgPerMl: 0.2 },
+    { id: "gly_02_2", label: "0.2 mg/mL (2 mL amp = 0.4 mg)", mgPerMl: 0.2 },
+    { id: "gly_02_5", label: "0.2 mg/mL (5 mL vial = 1 mg)", mgPerMl: 0.2 }
+  ],
+  Midazolam: [
+    { id: "mid_1_1", label: "1 mg/mL (1 mL amp = 1 mg)", mgPerMl: 1 },
+    { id: "mid_1_5", label: "1 mg/mL (5 mL vial = 5 mg)", mgPerMl: 1 },
+    { id: "mid_5_1", label: "5 mg/mL (1 mL amp = 5 mg)", mgPerMl: 5 },
+    { id: "mid_5_3", label: "5 mg/mL (3 mL amp = 15 mg)", mgPerMl: 5 }
+  ],
+  Dexmedetomidine: [
+    { id: "dex_100_1", label: "100 mcg/mL [0.1 mg/mL] (1 mL = 100 mcg)", mgPerMl: 0.1 },
+    { id: "dex_100_2", label: "100 mcg/mL [0.1 mg/mL] (2 mL = 200 mcg)", mgPerMl: 0.1 }
+  ],
+  Clonidine: [
+    { id: "clo_150_1", label: "150 mcg/mL [0.15 mg/mL] (1 mL amp = 150 mcg)", mgPerMl: 0.15 }
+  ],
+  Fentanyl: [
+    { id: "fen_50_2", label: "50 mcg/mL [0.05 mg/mL] (2 mL amp = 100 mcg)", mgPerMl: 0.05 },
+    { id: "fen_50_10", label: "50 mcg/mL [0.05 mg/mL] (10 mL vial = 500 mcg)", mgPerMl: 0.05 }
+  ],
+  Remifentanil: [
+    { id: "rem_1mgml", label: "1 mg/mL (reconstituted powder vial)", mgPerMl: 1 },
+    { id: "rem_50mcg", label: "50 mcg/mL [0.05 mg/mL] (diluted infusion)", mgPerMl: 0.05 }
+  ],
+  Morphine: [
+    { id: "mor_10_1", label: "10 mg/mL (1 mL amp = 10 mg)", mgPerMl: 10 },
+    { id: "mor_15_1", label: "15 mg/mL (1 mL amp = 15 mg)", mgPerMl: 15 }
+  ],
+  Tramadol: [
+    { id: "tra_50_1", label: "50 mg/mL (1 mL amp = 50 mg)", mgPerMl: 50 },
+    { id: "tra_50_2", label: "50 mg/mL (2 mL amp = 100 mg)", mgPerMl: 50 }
+  ],
+  Propofol: [
+    { id: "pro_10_20", label: "1% (10 mg/mL) — 20 mL amp/vial (200 mg)", mgPerMl: 10 },
+    { id: "pro_10_50", label: "1% (10 mg/mL) — 50 mL vial (500 mg)", mgPerMl: 10 },
+    { id: "pro_20_50", label: "2% (20 mg/mL) — 50 mL vial (1000 mg)", mgPerMl: 20 }
+  ],
+  Ketamine: [
+    { id: "ket_50_2", label: "50 mg/mL (2 mL amp = 100 mg)", mgPerMl: 50 },
+    { id: "ket_50_10", label: "50 mg/mL (10 mL vial = 500 mg)", mgPerMl: 50 },
+    { id: "ket_10_10", label: "10 mg/mL (10 mL vial = 100 mg)", mgPerMl: 10 }
+  ],
+  Etomidate: [
+    { id: "eto_2_10", label: "2 mg/mL (10 mL amp/vial = 20 mg)", mgPerMl: 2 }
+  ],
+  Thiopental: [
+    { id: "thi_25_20", label: "2.5% (25 mg/mL) — 500 mg reconstituted (20 mL)", mgPerMl: 25 },
+    { id: "thi_25_40", label: "2.5% (25 mg/mL) — 1000 mg reconstituted (40 mL)", mgPerMl: 25 }
+  ],
+  Succinylcholine: [
+    { id: "suc_50_2", label: "50 mg/mL (2 mL amp = 100 mg)", mgPerMl: 50 },
+    { id: "suc_50_10", label: "50 mg/mL (10 mL vial = 500 mg)", mgPerMl: 50 }
+  ],
+  Rocuronium: [
+    { id: "roc_10_5", label: "10 mg/mL (5 mL vial = 50 mg)", mgPerMl: 10 },
+    { id: "roc_10_10", label: "10 mg/mL (10 mL vial = 100 mg)", mgPerMl: 10 }
+  ],
+  Atracurium: [
+    { id: "atr_nmba_25", label: "10 mg/mL (2.5 mL amp = 25 mg)", mgPerMl: 10 },
+    { id: "atr_nmba_5", label: "10 mg/mL (5 mL amp/vial = 50 mg)", mgPerMl: 10 }
+  ],
+  Cisatracurium: [
+    { id: "cis_2_5", label: "2 mg/mL (5 mL amp/vial = 10 mg)", mgPerMl: 2 },
+    { id: "cis_2_10", label: "2 mg/mL (10 mL amp/vial = 20 mg)", mgPerMl: 2 }
+  ],
+  Vecuronium: [
+    { id: "vec_2_2", label: "2 mg/mL (4 mg vial + 2 mL diluent)", mgPerMl: 2 },
+    { id: "vec_4_1", label: "4 mg/mL (4 mg vial + 1 mL diluent)", mgPerMl: 4 }
+  ],
+  Paracetamol: [
+    { id: "pcm_10_100", label: "10 mg/mL (100 mL infusion = 1000 mg)", mgPerMl: 10 },
+    { id: "pcm_10_50", label: "10 mg/mL (50 mL bottle = 500 mg)", mgPerMl: 10 }
+  ],
+  Ketorolac: [
+    { id: "ket_nsa_30", label: "30 mg/mL (1 mL amp = 30 mg)", mgPerMl: 30 }
+  ],
+  Diclofenac: [
+    { id: "dic_75_1", label: "75 mg/mL (1 mL amp = 75 mg)", mgPerMl: 75 },
+    { id: "dic_25_3", label: "25 mg/mL (3 mL amp = 75 mg)", mgPerMl: 25 }
+  ],
+  Dexa: [
+    { id: "dexa_4_2", label: "4 mg/mL (2 mL amp/vial = 8 mg)", mgPerMl: 4 }
+  ],
+  Emeset: [
+    { id: "ond_2_2", label: "2 mg/mL (2 mL amp = 4 mg)", mgPerMl: 2 },
+    { id: "ond_2_4", label: "2 mg/mL (4 mL amp = 8 mg)", mgPerMl: 2 }
+  ],
+  Neostigmine: [
+    { id: "neo_05_1", label: "0.5 mg/mL (1 mL amp = 0.5 mg)", mgPerMl: 0.5 },
+    { id: "neo_05_5", label: "0.5 mg/mL (5 mL vial = 2.5 mg)", mgPerMl: 0.5 }
+  ],
+  Glyco_rev: [
+    { id: "gly_rev_02", label: "0.2 mg/mL (Glycopyrrolate amp)", mgPerMl: 0.2 }
+  ],
+  Sugammadex: [
+    { id: "sug_100_2", label: "100 mg/mL (2 mL vial = 200 mg)", mgPerMl: 100 },
+    { id: "sug_100_5", label: "100 mg/mL (5 mL vial = 500 mg)", mgPerMl: 100 }
+  ],
+  Loxicard_IV: [
+    { id: "lox_20_2", label: "2% (20 mg/mL) — 2 mL PF amp (40 mg)", mgPerMl: 20 },
+    { id: "lox_20_5", label: "2% (20 mg/mL) — 5 mL PF amp (100 mg)", mgPerMl: 20 }
+  ]
+};
+
+const OBESITY_DRUG_SCALARS = {
+  Propofol: { ind: ["LBW"], maint: ["TBW", "ABW"], c: 0.4 },
+  Thiopental: { ind: ["LBW"], maint: [], c: null },
+  Etomidate: { ind: ["LBW"], maint: [], c: null },
+  Midazolam: { ind: ["TBW"], maint: ["IBW"], c: null },
+  Dexmedetomidine: { ind: ["LBW", "IBW"], maint: ["LBW", "IBW"], c: null },
+  Ketamine: { ind: ["IBW", "LBW"], maint: ["IBW", "LBW"], c: null },
+  Fentanyl: { ind: ["LBW"], maint: ["LBW", "ABW"], c: 0.4 },
+  Remifentanil: { ind: ["LBW", "IBW"], maint: ["LBW", "IBW"], c: null },
+  Morphine: { ind: ["IBW"], maint: ["IBW"], c: null },
+  Succinylcholine: { ind: ["TBW"], maint: [], c: null },
+  Rocuronium: { ind: ["IBW"], maint: ["IBW"], c: null },
+  Vecuronium: { ind: ["IBW"], maint: ["IBW"], c: null },
+  Atracurium: { ind: ["IBW", "ABW"], maint: ["IBW", "ABW"], c: 0.2 },
+  Cisatracurium: { ind: ["IBW", "ABW"], maint: ["IBW", "ABW"], c: 0.2 },
+  Neostigmine: { ind: ["TBW", "ABW"], maint: [], c: 0.4, maxMg: 5 },
+  Sugammadex: { ind: ["ABW", "TBW"], maint: [], c: 0.4 },
+  Paracetamol: { ind: ["IBW", "LBW"], maint: ["IBW", "LBW"], c: null, maxDailyG: 4 }
+};
+
+const DOSE_TYPES = [
+  { key: "ind", label: "Induction" },
+  { key: "maintBolus", label: "Maintenance Bolus" },
+  { key: "tivaLoad", label: "TIVA Loading" },
+  { key: "tivaMaint", label: "TIVA Maintenance" },
+  { key: "sedation", label: "Sedation" },
+  { key: "preempt", label: "Preemptive Analgesia" },
+  { key: "im", label: "IM Dose" }
+];
+
 const DEF_CATS = [
   { id: "premed", name: "Premedication & Anticholinergics", color: "#8b5cf6", bg: "#f5f3ff", order: 1, drugs: ["Atropine", "Glycopyrollate"] },
-  { id: "benzo", name: "Benzodiazepines", color: "#7c3aed", bg: "#f3e8ff", order: 2, drugs: ["Midazolam", "Diazepam", "Lorazepam", "Remimazolam"] },
-  { id: "alpha2", name: "Alpha-2 Agonists", color: "#0d9488", bg: "#f0fdfa", order: 3, drugs: ["Dexmedetomidine"] },
-  { id: "opioid", name: "Opioids", color: "#059669", bg: "#ecfdf5", order: 4, drugs: ["Fentanyl", "Remifentanil", "Alfentanil", "Sufentanil"] },
-  { id: "induction", name: "IV Anesthetics & Barbiturates", color: "#ea580c", bg: "#fff7ed", order: 5, drugs: ["Propofol", "Ketamine", "Etomidate", "Thiopental", "Methohexital"] },
-  { id: "relaxant", name: "Neuromuscular Blockers", color: "#0284c7", bg: "#f0f9ff", order: 6, drugs: ["Succinylcholine", "Rocuronium", "Atracurium", "Vecuronium", "Cisatracurium", "Mivacurium", "Pancuronium", "d-Tubocurarine"] },
-  { id: "analgesic", name: "Non-Opioid Analgesics", color: "#e11d48", bg: "#fff1f2", order: 7, drugs: ["Paracetamol"] },
+  { id: "benzo", name: "Benzodiazepines", color: "#7c3aed", bg: "#f3e8ff", order: 2, drugs: ["Midazolam"] },
+  { id: "alpha2", name: "Alpha-2 Agonists", color: "#0d9488", bg: "#f0fdfa", order: 3, drugs: ["Dexmedetomidine", "Clonidine"] },
+  { id: "opioid", name: "Opioids", color: "#059669", bg: "#ecfdf5", order: 4, drugs: ["Fentanyl", "Remifentanil", "Morphine", "Tramadol"] },
+  { id: "induction", name: "IV Anesthetics & Barbiturates", color: "#ea580c", bg: "#fff7ed", order: 5, drugs: ["Propofol", "Ketamine", "Etomidate", "Thiopental"] },
+  { id: "relaxant", name: "Neuromuscular Blockers", color: "#0284c7", bg: "#f0f9ff", order: 6, drugs: ["Succinylcholine", "Rocuronium", "Atracurium", "Vecuronium", "Cisatracurium"] },
+  { id: "analgesic", name: "Non-Opioid Analgesics & NSAIDs", color: "#e11d48", bg: "#fff1f2", order: 7, drugs: ["Paracetamol", "Ketorolac", "Diclofenac", "PCM_Supp"] },
   { id: "antiemetic", name: "Antiemetics & Corticosteroids", color: "#d97706", bg: "#fffbeb", order: 8, drugs: ["Dexa", "Emeset"] },
   { id: "reversal", name: "Neuromuscular Reversal", color: "#16a34a", bg: "#f0fdf4", order: 9, drugs: ["Neostigmine", "Glyco_rev", "Sugammadex"] },
   { id: "other", name: "Other Drugs", color: "#475569", bg: "#f8fafc", order: 10, drugs: ["Loxicard_IV"] }
 ];
 
-// Updated Drug Doses with Min-Max Ranges & Structured Induction/Maintenance Protocols from JSON
 const DEF_DOSES = {
-  // Premedication & Anticholinergics
-  Atropine: { minD: 0.02, maxD: 0.02, u: "mg", minCap: 0.1, maxCap: 0.5, desc: "0.02 mg/kg IV (Min 0.1 mg, Max 0.5 mg)" },
-  Glycopyrollate: { minD: 0.005, maxD: 0.01, u: "mg", maxCap: 0.2, desc: "5 - 10 mcg/kg IV (Max 0.2 mg)" },
-
-  // Benzodiazepines (from JSON)
+  Atropine: {
+    minD: 0.02, maxD: 0.02, u: "mg", minCap: 0.1, maxCap: 0.5, pedOnly: true,
+    desc: "0.02 mg/kg IV (Min 0.1 mg, Max 0.5 mg)",
+    types: { ind: [{ lbl: "IV Bolus", min: 0.02, max: 0.02, u: "mg", minCap: 0.1, maxCap: 0.5 }], im: [{ lbl: "IM Dose", min: 0.02, max: 0.02, u: "mg", minCap: 0.1, maxCap: 0.5 }] }
+  },
+  Glycopyrollate: {
+    minD: 0.005, maxD: 0.01, u: "mg", maxCap: 0.2,
+    desc: "5 - 10 mcg/kg IV (Max 0.2 mg)",
+    types: { ind: [{ lbl: "IV Bolus", min: 5, max: 10, u: "mcg", maxCap: 200 }], im: [{ lbl: "IM Dose", min: 5, max: 10, u: "mcg", maxCap: 200 }] }
+  },
   Midazolam: {
     minD: 0.05, maxD: 0.15, u: "mg", maxCap: 5.0,
     desc: "IV Ind: 0.05 - 0.15 mg/kg | IM Sed: 0.07 mg/kg",
-    ind: [{ lbl: "GA Induction IV", min: 0.05, max: 0.15, u: "mg" }, { lbl: "TIVA Loading", min: 50, max: 150, u: "mcg" }],
-    maint: [{ lbl: "Infusion", min: 0.25, max: 1.5, u: "mcg/min" }, { lbl: "PRN Bolus", min: 0.05, max: 0.05, u: "mg" }]
+    types: {
+      ind: [{ lbl: "GA Induction IV", min: 0.05, max: 0.15, u: "mg", maxCap: 5 }],
+      maintBolus: [{ lbl: "PRN Bolus", min: 0.05, max: 0.05, u: "mg" }],
+      tivaLoad: [{ lbl: "TIVA Loading", min: 50, max: 150, u: "mcg" }],
+      tivaMaint: [{ lbl: "TIVA Infusion", min: 0.25, max: 1.5, u: "mcg/min" }],
+      sedation: [{ lbl: "IV Incremental", min: 0.025, max: 0.1, u: "mg" }],
+      im: [{ lbl: "IM Sedation", min: 0.07, max: 0.07, u: "mg" }]
+    }
   },
-  Diazepam: {
-    minD: 0.3, maxD: 0.5, u: "mg",
-    desc: "IV Induction: 0.3 - 0.5 mg/kg",
-    ind: [{ lbl: "GA Induction IV", min: 0.3, max: 0.5, u: "mg" }],
-    maint: [{ lbl: "PRN Bolus", min: 0.1, max: 0.1, u: "mg" }]
-  },
-  Lorazepam: {
-    minD: 0.1, maxD: 0.1, u: "mg",
-    desc: "IV Induction: 0.1 mg/kg",
-    ind: [{ lbl: "GA Induction IV", min: 0.1, max: 0.1, u: "mg" }],
-    maint: [{ lbl: "PRN Bolus", min: 0.02, max: 0.02, u: "mg" }]
-  },
-  Remimazolam: {
-    minD: 0.05, maxD: 0.05, u: "mg",
-    desc: "IV Ind: 0.05 mg/kg (or 2.5-5 mg fixed) | Maint: 1 mg/kg/h",
-    ind: [{ lbl: "GA Induction IV", min: 0.05, max: 0.05, u: "mg" }],
-    maint: [{ lbl: "GA Infusion", min: 1.0, max: 1.0, u: "mg/hr" }]
-  },
-
-  // Alpha-2 Agonists (from JSON)
   Dexmedetomidine: {
     minD: 0.5, maxD: 1.0, u: "mcg",
     desc: "Loading: 0.5 - 1.0 mcg/kg over 10 min | Maint: 0.2 - 0.7 mcg/kg/h",
-    ind: [{ lbl: "Loading (10 min)", min: 0.5, max: 1.0, u: "mcg" }],
-    maint: [{ lbl: "Infusion", min: 0.2, max: 0.7, u: "mcg/hr" }]
+    types: {
+      tivaLoad: [{ lbl: "Loading (10 min)", min: 0.5, max: 1.0, u: "mcg" }],
+      tivaMaint: [{ lbl: "Infusion", min: 0.2, max: 0.7, u: "mcg/hr" }],
+      sedation: [{ lbl: "Sedation Inf", min: 0.2, max: 0.7, u: "mcg/hr" }]
+    }
   },
-
-  // Opioids (from JSON)
+  Clonidine: {
+    minD: 1.0, maxD: 2.0, u: "mcg",
+    desc: "1 - 2 mcg/kg IV/IM adjunct",
+    types: {
+      preempt: [{ lbl: "Preemptive IV", min: 1.0, max: 2.0, u: "mcg" }],
+      im: [{ lbl: "IM Dose", min: 1.0, max: 2.0, u: "mcg" }]
+    }
+  },
   Fentanyl: {
     minD: 1.0, maxD: 2.0, u: "mcg", maxCap: 100,
     desc: "Bolus: 1 - 2 mcg/kg | TIVA Load: 2 - 10 mcg/kg | Maint: 0.02 - 0.2 mcg/kg/min",
-    ind: [{ lbl: "Standard Bolus", min: 1.0, max: 2.0, u: "mcg" }, { lbl: "TIVA Loading", min: 2.0, max: 10.0, u: "mcg" }],
-    maint: [{ lbl: "TIVA Infusion", min: 0.02, max: 0.2, u: "mcg/min" }, { lbl: "Add-on Bolus", min: 0.5, max: 3.0, u: "mcg" }]
+    types: {
+      ind: [{ lbl: "Induction Bolus", min: 1.0, max: 2.0, u: "mcg", maxCap: 100 }],
+      maintBolus: [{ lbl: "Repeat Bolus", min: 0.5, max: 3.0, u: "mcg" }],
+      tivaLoad: [{ lbl: "TIVA Loading", min: 2.0, max: 10.0, u: "mcg" }],
+      tivaMaint: [{ lbl: "TIVA Infusion", min: 0.02, max: 0.2, u: "mcg/min" }],
+      sedation: [{ lbl: "Sedation Load", min: 1.0, max: 3.0, u: "mcg" }]
+    }
   },
   Remifentanil: {
     minD: 0.5, maxD: 2.0, u: "mcg",
-    desc: "Ultra-short-acting Phenylpiperidine Opioid",
-    ind: [{ lbl: "TIVA Loading", min: 1.0, max: 2.0, u: "mcg" }, { lbl: "Manual Load", min: 0.5, max: 1.0, u: "mcg" }],
-    maint: [{ lbl: "TIVA Infusion", min: 0.1, max: 1.0, u: "mcg/min" }, { lbl: "Manual Maint", min: 0.1, max: 0.4, u: "mcg/min" }]
+    desc: "Ultra-short-acting opioid | TIVA Load: 1-2 mcg/kg, Maint: 0.1-1.0 mcg/kg/min",
+    types: {
+      ind: [{ lbl: "Manual Load", min: 0.5, max: 1.0, u: "mcg" }],
+      maintBolus: [{ lbl: "Add-on Bolus", min: 0.1, max: 1.0, u: "mcg" }],
+      tivaLoad: [{ lbl: "TIVA Loading", min: 1.0, max: 2.0, u: "mcg" }],
+      tivaMaint: [{ lbl: "TIVA Infusion", min: 0.1, max: 1.0, u: "mcg/min" }],
+      sedation: [{ lbl: "Sedation Inf", min: 0.025, max: 0.1, u: "mcg/min" }]
+    }
   },
-  Alfentanil: {
-    minD: 10, maxD: 50, u: "mcg",
-    desc: "TIVA Load: 10 - 50 mcg/kg | Maint: 0.5 - 2.0 mcg/kg/min",
-    ind: [{ lbl: "TIVA Loading", min: 10, max: 50, u: "mcg" }, { lbl: "Anesth Load", min: 50, max: 150, u: "mcg" }],
-    maint: [{ lbl: "TIVA Infusion", min: 0.5, max: 2.0, u: "mcg/min" }, { lbl: "Add-on Bolus", min: 5, max: 10, u: "mcg" }]
+  Morphine: {
+    minD: 0.05, maxD: 0.15, u: "mg",
+    desc: "0.05 - 0.15 mg/kg IV (titrate carefully)",
+    types: {
+      ind: [{ lbl: "Analgesic Bolus", min: 0.05, max: 0.15, u: "mg" }],
+      maintBolus: [{ lbl: "Top-up Bolus", min: 0.02, max: 0.05, u: "mg" }],
+      im: [{ lbl: "IM Dose", min: 0.05, max: 0.15, u: "mg" }]
+    }
   },
-  Sufentanil: {
-    minD: 0.1, maxD: 0.5, u: "mcg",
-    desc: "TIVA Load: 0.1 - 0.5 mcg/kg | Maint: 0.005 - 0.03 mcg/kg/min",
-    ind: [{ lbl: "TIVA Loading", min: 0.1, max: 0.5, u: "mcg" }, { lbl: "Anesth Load", min: 0.5, max: 5.0, u: "mcg" }],
-    maint: [{ lbl: "TIVA Infusion", min: 0.005, max: 0.03, u: "mcg/min" }, { lbl: "Add-on Bolus", min: 0.05, max: 0.3, u: "mcg" }]
+  Tramadol: {
+    minD: 1.0, maxD: 2.0, u: "mg", maxCap: 100,
+    desc: "1 - 2 mg/kg IV/IM (Max 100 mg)",
+    types: {
+      maintBolus: [{ lbl: "IV Slow Bolus", min: 1.0, max: 2.0, u: "mg", maxCap: 100 }],
+      im: [{ lbl: "IM Dose", min: 1.0, max: 2.0, u: "mg", maxCap: 100 }]
+    }
   },
-
-  // IV Anesthetics & Barbiturates (from JSON)
   Propofol: {
     minD: 1.0, maxD: 2.5, u: "mg",
-    desc: "Alkylphenol derivative (Dose reduced with increasing age)",
-    ind: [{ lbl: "GA Bolus", min: 1.0, max: 2.5, u: "mg" }, { lbl: "Infusion Load", min: 1000, max: 2000, u: "mcg" }],
-    maint: [{ lbl: "GA Infusion", min: 50, max: 150, u: "mcg/min" }, { lbl: "Sedation Inf", min: 25, max: 75, u: "mcg/min" }]
+    desc: "Induction: 1 - 2.5 mg/kg | Maintenance: 50 - 150 mcg/kg/min",
+    types: {
+      ind: [{ lbl: "GA Induction IV", min: 1.0, max: 2.5, u: "mg" }],
+      tivaLoad: [{ lbl: "TIVA Loading", min: 1000, max: 2000, u: "mcg" }],
+      tivaMaint: [{ lbl: "TIVA Infusion", min: 50, max: 150, u: "mcg/min" }],
+      sedation: [{ lbl: "Sedation Inf", min: 25, max: 75, u: "mcg/min" }]
+    }
   },
   Ketamine: {
     minD: 0.5, maxD: 2.0, u: "mg",
-    desc: "IV Ind: 0.5 - 2.0 mg/kg | IM Ind: 4.0 - 6.0 mg/kg | Preemptive: 0.15 - 0.25 mg/kg",
-    ind: [{ lbl: "GA Bolus IV", min: 0.5, max: 2.0, u: "mg" }, { lbl: "GA Bolus IM", min: 4.0, max: 6.0, u: "mg" }],
-    maint: [{ lbl: "Inf (w/ N2O)", min: 15, max: 45, u: "mcg/min" }, { lbl: "Inf (no N2O)", min: 30, max: 90, u: "mcg/min" }]
+    desc: "IV Ind: 0.5 - 2 mg/kg | IM Ind: 4 - 6 mg/kg | Preemptive: 0.15 - 0.25 mg/kg",
+    types: {
+      ind: [{ lbl: "GA Bolus IV", min: 0.5, max: 2.0, u: "mg" }],
+      maintBolus: [{ lbl: "Bolus w/ N2O", min: 0.5, max: 1.0, u: "mg" }],
+      tivaMaint: [{ lbl: "Infusion (no N2O)", min: 30, max: 90, u: "mcg/min" }],
+      sedation: [{ lbl: "Sedation IV", min: 0.2, max: 0.8, u: "mg" }],
+      preempt: [{ lbl: "Preemptive IV", min: 0.15, max: 0.25, u: "mg" }],
+      im: [{ lbl: "IM Induction/Sed", min: 4.0, max: 6.0, u: "mg" }]
+    }
   },
   Etomidate: {
     minD: 0.2, maxD: 0.6, u: "mg", maxCap: 20,
-    desc: "IV Induction: 0.2 - 0.6 mg/kg (Sedation limited due to adrenal suppression)",
-    ind: [{ lbl: "GA Bolus IV", min: 0.2, max: 0.6, u: "mg" }],
-    maint: [{ lbl: "Infusion", fixedText: "Not recommended (adrenal suppression)" }]
+    desc: "IV Induction: 0.2 - 0.6 mg/kg",
+    types: {
+      ind: [{ lbl: "GA Bolus IV", min: 0.2, max: 0.6, u: "mg", maxCap: 20 }]
+    }
   },
   Thiopental: {
     minD: 3.0, maxD: 4.0, u: "mg", maxCap: 500,
-    desc: "IV Induction: 3.0 - 4.0 mg/kg (Onset: 10-30 s)",
-    ind: [{ lbl: "GA Bolus IV", min: 3.0, max: 4.0, u: "mg" }],
-    maint: [{ lbl: "Intermittent", fixedText: "50 - 100 mg IV q10-12 min" }]
+    desc: "IV Induction: 3.0 - 4.0 mg/kg",
+    types: {
+      ind: [{ lbl: "GA Bolus IV", min: 3.0, max: 4.0, u: "mg", maxCap: 500 }]
+    }
   },
-  Methohexital: {
-    minD: 1.0, maxD: 1.5, u: "mg",
-    desc: "IV Ind: 1.0 - 1.5 mg/kg | Pediatric Rectal: 20 - 25 mg/kg",
-    ind: [{ lbl: "GA IV Bolus", min: 1.0, max: 1.5, u: "mg" }, { lbl: "Rectal Ind", min: 20, max: 25, u: "mg" }],
-    maint: [{ lbl: "GA Infusion", min: 50, max: 150, u: "mcg/min" }]
-  },
-
-  // Neuromuscular Blockers (from JSON + Succinylcholine)
   Succinylcholine: {
     minD: 1.5, maxD: 2.0, u: "mg",
-    desc: "Depolarizing NMB | IV: 1.5 - 2.0 mg/kg | IM: 3.0 - 4.0 mg/kg",
-    ind: [{ lbl: "Intubation IV", min: 1.5, max: 2.0, u: "mg" }, { lbl: "Intubation IM", min: 3.0, max: 4.0, u: "mg" }],
-    maint: [{ lbl: "Maintenance", fixedText: "Single bolus only (not for infusion)" }]
+    desc: "IV: 1.5 - 2.0 mg/kg | IM: 3.0 - 4.0 mg/kg",
+    types: {
+      ind: [{ lbl: "Intubation IV", min: 1.5, max: 2.0, u: "mg" }],
+      im: [{ lbl: "Intubation IM", min: 3.0, max: 4.0, u: "mg" }]
+    }
   },
   Rocuronium: {
     minD: 0.6, maxD: 1.0, u: "mg",
-    desc: "Intermediate-acting Steroidal NMB (ED95: 0.3 mg/kg)",
-    ind: [{ lbl: "Intubation", min: 0.6, max: 1.0, u: "mg" }],
-    maint: [{ lbl: "Top-up (Vol/N2O)", min: 0.15, max: 0.3, u: "mg" }, { lbl: "Infusion", min: 9, max: 12, u: "mcg/min" }]
+    desc: "Intubation: 0.6 - 1.0 mg/kg | Top-up: 0.15 - 0.3 mg/kg | Inf: 9 - 12 mcg/kg/min",
+    types: {
+      ind: [{ lbl: "Intubation Bolus", min: 0.6, max: 1.0, u: "mg" }],
+      maintBolus: [{ lbl: "Top-up Bolus", min: 0.15, max: 0.3, u: "mg" }],
+      tivaMaint: [{ lbl: "Infusion", min: 9, max: 12, u: "mcg/min" }]
+    }
   },
   Atracurium: {
     minD: 0.5, maxD: 0.6, u: "mg",
-    desc: "Intermediate-acting Benzylisoquinolinium (ED95: 0.23 mg/kg)",
-    ind: [{ lbl: "Intubation", min: 0.5, max: 0.6, u: "mg" }],
-    maint: [{ lbl: "Top-up (Vol/N2O)", min: 0.15, max: 0.3, u: "mg" }, { lbl: "Infusion", min: 4, max: 12, u: "mcg/min" }]
+    desc: "Intubation: 0.5 - 0.6 mg/kg | Top-up: 0.15 - 0.3 mg/kg | Inf: 4 - 12 mcg/kg/min",
+    types: {
+      ind: [{ lbl: "Intubation Bolus", min: 0.5, max: 0.6, u: "mg" }],
+      maintBolus: [{ lbl: "Top-up Bolus", min: 0.15, max: 0.3, u: "mg" }],
+      tivaMaint: [{ lbl: "Infusion", min: 4, max: 12, u: "mcg/min" }]
+    }
   },
   Vecuronium: {
     minD: 0.1, maxD: 0.2, u: "mg",
-    desc: "Intermediate-acting Steroidal NMB (ED95: 0.05 mg/kg)",
-    ind: [{ lbl: "Intubation", min: 0.1, max: 0.2, u: "mg" }],
-    maint: [{ lbl: "Top-up (Vol/N2O)", min: 0.03, max: 0.05, u: "mg" }, { lbl: "Infusion", min: 0.8, max: 1.0, u: "mcg/min" }]
+    desc: "Intubation: 0.1 - 0.2 mg/kg | Top-up: 0.03 - 0.05 mg/kg | Inf: 0.8 - 1.0 mcg/kg/min",
+    types: {
+      ind: [{ lbl: "Intubation Bolus", min: 0.1, max: 0.2, u: "mg" }],
+      maintBolus: [{ lbl: "Top-up Bolus", min: 0.03, max: 0.05, u: "mg" }],
+      tivaMaint: [{ lbl: "Infusion", min: 0.8, max: 1.0, u: "mcg/min" }]
+    }
   },
   Cisatracurium: {
     minD: 0.15, maxD: 0.2, u: "mg",
-    desc: "Intermediate-acting Benzylisoquinolinium (ED95: 0.05 mg/kg)",
-    ind: [{ lbl: "Intubation", min: 0.15, max: 0.2, u: "mg" }],
-    maint: [{ lbl: "Top-up (Vol/N2O)", min: 0.04, max: 0.05, u: "mg" }, { lbl: "Infusion", min: 1, max: 2, u: "mcg/min" }]
+    desc: "Intubation: 0.15 - 0.2 mg/kg | Top-up: 0.04 - 0.05 mg/kg | Inf: 1 - 2 mcg/kg/min",
+    types: {
+      ind: [{ lbl: "Intubation Bolus", min: 0.15, max: 0.2, u: "mg" }],
+      maintBolus: [{ lbl: "Top-up Bolus", min: 0.04, max: 0.05, u: "mg" }],
+      tivaMaint: [{ lbl: "Infusion", min: 1, max: 2, u: "mcg/min" }]
+    }
   },
-  Mivacurium: {
-    minD: 0.2, maxD: 0.25, u: "mg",
-    desc: "Short-acting Benzylisoquinolinium (ED95: 0.08 mg/kg)",
-    ind: [{ lbl: "Intubation", min: 0.2, max: 0.25, u: "mg" }],
-    maint: [{ lbl: "Top-up (Vol/N2O)", min: 0.08, max: 0.1, u: "mg" }, { lbl: "Infusion", min: 3, max: 15, u: "mcg/min" }]
+  Paracetamol: {
+    minD: 10.0, maxD: 15.0, u: "mg", maxCap: 1000,
+    desc: "10 - 15 mg/kg IV (Max 1000 mg/dose, Max 4g/day)",
+    types: {
+      maintBolus: [{ lbl: "IV Analgesia", min: 10.0, max: 15.0, u: "mg", maxCap: 1000 }],
+      preempt: [{ lbl: "Preemptive IV", min: 15.0, max: 15.0, u: "mg", maxCap: 1000 }]
+    }
   },
-  Pancuronium: {
-    minD: 0.08, maxD: 0.12, u: "mg",
-    desc: "Long-acting Steroidal NMB (ED95: 0.07 mg/kg)",
-    ind: [{ lbl: "Intubation", min: 0.08, max: 0.12, u: "mg" }],
-    maint: [{ lbl: "Top-up (Vol/N2O)", min: 0.03, max: 0.05, u: "mg" }, { lbl: "Suppl Bolus", min: 0.02, max: 0.02, u: "mg" }]
+  Ketorolac: {
+    minD: 0.5, maxD: 0.5, u: "mg", maxCap: 30,
+    desc: "0.5 mg/kg IV/IM (Max 30 mg/dose)",
+    types: {
+      maintBolus: [{ lbl: "IV Bolus", min: 0.5, max: 0.5, u: "mg", maxCap: 30 }],
+      preempt: [{ lbl: "Preemptive IV", min: 0.5, max: 0.5, u: "mg", maxCap: 30 }],
+      im: [{ lbl: "IM Dose", min: 0.5, max: 0.5, u: "mg", maxCap: 30 }]
+    }
   },
-  "d-Tubocurarine": {
-    minD: 0.5, maxD: 0.6, u: "mg",
-    desc: "Long-acting Benzylisoquinolinium (ED95: 0.5 mg/kg)",
-    ind: [{ lbl: "Intubation", min: 0.5, max: 0.6, u: "mg" }],
-    maint: [{ lbl: "Top-up (Vol/N2O)", min: 0.15, max: 0.3, u: "mg" }, { lbl: "Suppl Bolus", min: 0.1, max: 0.1, u: "mg" }]
+  Diclofenac: {
+    minD: 1.0, maxD: 1.0, u: "mg", maxCap: 75,
+    desc: "1 mg/kg IV/IM (Max 75 mg/dose)",
+    types: {
+      maintBolus: [{ lbl: "IV/IM Dose", min: 1.0, max: 1.0, u: "mg", maxCap: 75 }],
+      im: [{ lbl: "IM Dose", min: 1.0, max: 1.0, u: "mg", maxCap: 75 }]
+    }
   },
-
-  // Non-Opioid Analgesics
-  Paracetamol: { minD: 10.0, maxD: 15.0, u: "mg", maxCap: 1000, desc: "10 - 15 mg/kg IV (Max 1000 mg q6h)" },
-
-  // Antiemetics & Corticosteroids
-  Dexa: { minD: 0.15, maxD: 0.2, u: "mg", maxCap: 8.0, desc: "0.15 - 0.2 mg/kg IV (Max 8 mg)" },
-  Emeset: { minD: 0.1, maxD: 0.15, u: "mg", maxCap: 4.0, desc: "0.1 - 0.15 mg/kg IV (Max 4 mg)" },
-
-  // Neuromuscular Reversal
-  Neostigmine: { minD: 0.04, maxD: 0.07, u: "mg", maxCap: 2.5, desc: "0.04 - 0.07 mg/kg IV (40 - 70 mcg/kg)" },
-  Glyco_rev: { minD: 0.01, maxD: 0.01, u: "mg", maxCap: 0.5, desc: "10 mcg/kg IV (with Neostigmine)" },
-  Sugammadex: { minD: 2.0, maxD: 4.0, u: "mg", desc: "2 - 4 mg/kg IV (Immediate reversal: 16 mg/kg)" },
-
-  // Other
-  Loxicard_IV: { minD: 1.5, maxD: 1.5, u: "mg", maxCap: 100, desc: "1.5 mg/kg IV (Airway reflex blunting 90s pre-intubation)" }
+  PCM_Supp: {
+    minD: 20.0, maxD: 30.0, u: "mg", maxCap: 1000, pedOnly: true,
+    desc: "Rectal Suppository: Loading 20 - 30 mg/kg, Maint 15 - 20 mg/kg q6-8h (Child/Infant only)",
+    types: {
+      preempt: [{ lbl: "Loading Rectal", min: 20.0, max: 30.0, u: "mg", maxCap: 1000 }],
+      maintBolus: [{ lbl: "Maint Rectal", min: 15.0, max: 20.0, u: "mg", maxCap: 1000 }]
+    }
+  },
+  Dexa: {
+    minD: 0.15, maxD: 0.2, u: "mg", maxCap: 8.0,
+    desc: "0.15 - 0.2 mg/kg IV (Max 8 mg)",
+    types: { ind: [{ lbl: "PONV / Adjunct IV", min: 0.15, max: 0.2, u: "mg", maxCap: 8 }] }
+  },
+  Emeset: {
+    minD: 0.1, maxD: 0.15, u: "mg", maxCap: 4.0,
+    desc: "0.1 - 0.15 mg/kg IV (Max 4 mg)",
+    types: { maintBolus: [{ lbl: "PONV IV Bolus", min: 0.1, max: 0.15, u: "mg", maxCap: 4 }] }
+  },
+  Neostigmine: {
+    minD: 0.04, maxD: 0.07, u: "mg", maxCap: 5.0,
+    desc: "0.04 - 0.07 mg/kg IV (Max 5 mg)",
+    types: { maintBolus: [{ lbl: "Reversal IV", min: 0.04, max: 0.07, u: "mg", maxCap: 5 }] }
+  },
+  Glyco_rev: {
+    minD: 0.01, maxD: 0.01, u: "mg", maxCap: 0.5,
+    desc: "10 mcg/kg IV (with Neostigmine)",
+    types: { maintBolus: [{ lbl: "Anticholinergic IV", min: 0.01, max: 0.01, u: "mg", maxCap: 0.5 }] }
+  },
+  Sugammadex: {
+    minD: 2.0, maxD: 4.0, u: "mg",
+    desc: "2 - 4 mg/kg IV (Immediate rescue: 16 mg/kg)",
+    types: { maintBolus: [{ lbl: "Routine/Deep Rev", min: 2.0, max: 4.0, u: "mg" }] }
+  },
+  Loxicard_IV: {
+    minD: 1.5, maxD: 1.5, u: "mg", maxCap: 100,
+    desc: "1.5 mg/kg IV (Airway reflex blunting 90s pre-intubation)",
+    types: { ind: [{ lbl: "Pre-intubation IV", min: 1.5, max: 1.5, u: "mg", maxCap: 100 }] }
+  }
 };
 
 const DEF_FORMULAS = { uncuffedK: 4.0, cuffedK: 3.5, depthK: 12.0, hrBase: 220 };
 
-// Using v6 keys so updated JSON database loads cleanly
-let drugCats = JSON.parse(localStorage.getItem('pCats_v6')) || JSON.parse(JSON.stringify(DEF_CATS));
-let cfgDoses = JSON.parse(localStorage.getItem('pDoses_v6')) || JSON.parse(JSON.stringify(DEF_DOSES));
-let cfgFormulas = JSON.parse(localStorage.getItem('pFormulas_v6')) || Object.assign({}, DEF_FORMULAS);
+const DEF_SELECTED_PREPS = {};
+Object.keys(FORMULARY_PREPS).forEach(d => {
+  if(FORMULARY_PREPS[d] && FORMULARY_PREPS[d].length > 0){
+    DEF_SELECTED_PREPS[d] = FORMULARY_PREPS[d][0].id;
+  }
+});
+
+let drugCats = JSON.parse(localStorage.getItem('pCats_v8')) || JSON.parse(JSON.stringify(DEF_CATS));
+let cfgDoses = JSON.parse(localStorage.getItem('pDoses_v8')) || JSON.parse(JSON.stringify(DEF_DOSES));
+let cfgFormulas = JSON.parse(localStorage.getItem('pFormulas_v8')) || Object.assign({}, DEF_FORMULAS);
+let selPreps = JSON.parse(localStorage.getItem('pPreps_v8')) || Object.assign({}, DEF_SELECTED_PREPS);
+let showMl = JSON.parse(localStorage.getItem('pShowMl_v8') || 'false');
+let activeScalars = new Set(["TBW", "IBW", "LBW", "ABW"]);
+
 let selDrugs = new Set();
+// Map of drug -> Set of explicitly chosen dose type keys (user picks on Input page)
+let drugDoseTypes = {};
+let unchosenExpanded = false;
 let patientType = 'child';
 let patientSex = 'Male';
 
@@ -613,6 +948,16 @@ function swTab(tabId, btn){
   if(btn) btn.classList.add('active');
 }
 
+function setShowMl(val){
+  showMl = !!val;
+  localStorage.setItem('pShowMl_v8', JSON.stringify(showMl));
+  const c1 = document.getElementById('chkShowMlInput');
+  const c2 = document.getElementById('chkShowMlSettings');
+  if(c1) c1.checked = showMl;
+  if(c2) c2.checked = showMl;
+  calc();
+}
+
 function setSex(s){
   patientSex = s;
   document.getElementById('sexM').className = `pill ${s==='Male'?'sel':''}`;
@@ -624,15 +969,30 @@ function setCat(type){
   patientType = type;
   const bC = document.getElementById('btnChild');
   const bI = document.getElementById('btnInfant');
+  const bA = document.getElementById('btnAdult');
   const bY = document.getElementById('boxYears');
   const bM = document.getElementById('boxMonths');
+  const bAdultEx = document.getElementById('boxAdultExtra');
+  const ayInp = document.getElementById('ay');
 
-  if(type === 'child'){
-    bC.className = 'cat-btn active'; bI.className = 'cat-btn';
-    bY.style.display = 'block'; bM.style.display = 'none';
+  bC.className = 'cat-btn' + (type === 'child' ? ' active' : '');
+  bI.className = 'cat-btn' + (type === 'infant' ? ' active' : '');
+  bA.className = 'cat-btn' + (type === 'adult' ? ' active' : '');
+
+  if(type === 'infant'){
+    bY.style.display = 'none';
+    bM.style.display = 'block';
+    bAdultEx.style.display = 'none';
+  } else if(type === 'adult'){
+    bY.style.display = 'block';
+    bM.style.display = 'none';
+    bAdultEx.style.display = 'block';
+    if(ayInp) ayInp.placeholder = 'e.g. 35';
   } else {
-    bI.className = 'cat-btn active'; bC.className = 'cat-btn';
-    bY.style.display = 'none'; bM.style.display = 'block';
+    bY.style.display = 'block';
+    bM.style.display = 'none';
+    bAdultEx.style.display = 'none';
+    if(ayInp) ayInp.placeholder = 'e.g. 4';
   }
   calc();
 }
@@ -642,43 +1002,116 @@ function resetPatientInputs(){
   sVal('am', '');
   sVal('ga', '');
   sVal('wt', '');
+  sVal('ht', '');
   selDrugs.clear();
+  drugDoseTypes = {};
+  unchosenExpanded = false;
   setSex('Male');
   setCat('child');
   document.querySelectorAll('.pill').forEach(p => p.classList.remove('sel'));
   document.getElementById('sexM').classList.add('sel');
+  renderSelectedDrugConfig();
   calc();
   alert('Patient parameters and drug selections reset.');
+}
+
+function ensureDrugTypes(d){
+  if(!drugDoseTypes[d]){
+    drugDoseTypes[d] = new Set();
+  }
+  return drugDoseTypes[d];
 }
 
 function togglePill(pill, drug){
   if(selDrugs.has(drug)){
     selDrugs.delete(drug);
     pill.classList.remove('sel');
+    delete drugDoseTypes[drug];
   } else {
     selDrugs.add(drug);
     pill.classList.add('sel');
+    const set = ensureDrugTypes(drug);
+    const item = cfgDoses[drug];
+    const avail = item && item.types ? Object.keys(item.types) : [];
+    // Pre-select first available option only if there is 1, otherwise let user choose induction/maint/loading/TIVA/etc.
+    if(avail.length === 1) set.add(avail[0]);
   }
+  renderSelectedDrugConfig();
   renderGA();
+}
+
+function toggleDrugDoseType(drug, typeKey){
+  const set = ensureDrugTypes(drug);
+  if(set.has(typeKey)){
+    set.delete(typeKey);
+  } else {
+    set.add(typeKey);
+  }
+  renderSelectedDrugConfig();
+  renderGA();
+}
+
+function renderSelectedDrugConfig(){
+  const box = document.getElementById('selectedDrugDoseConfig');
+  if(!box) return;
+  if(selDrugs.size === 0){
+    box.innerHTML = '';
+    return;
+  }
+
+  const itemsHtml = Array.from(selDrugs).map(d => {
+    const item = cfgDoses[d];
+    const availKeys = item && item.types ? Object.keys(item.types) : [];
+    const activeSet = ensureDrugTypes(d);
+
+    const chips = DOSE_TYPES.filter(dt => availKeys.includes(dt.key)).map(dt => {
+      const on = activeSet.has(dt.key);
+      return `<div class="dtype-chip ${on ? 'on' : ''}" onclick="toggleDrugDoseType('${d}', '${dt.key}')">${on ? '✓ ' : ''}${dt.label}</div>`;
+    }).join('');
+
+    return `
+      <div class="drug-config-item">
+        <div class="drug-config-title">
+          <span>${getDrugDisplayName(d)}</span>
+          <span style="font-size:0.65rem;color:${activeSet.size > 0 ? '#059669' : '#d97706'}">${activeSet.size} selected</span>
+        </div>
+        <div class="dtype-grid">${chips || '<span style="font-size:0.68rem;color:var(--mut)">Standard per-kg range</span>'}</div>
+      </div>
+    `;
+  }).join('');
+
+  box.innerHTML = `
+    <div class="drug-config-box">
+      <div style="font-size:0.72rem;font-weight:800;color:#0369a1;margin-bottom:6px">
+        Choose Dose Types (Induction, Maintenance, Loading, TIVA, etc.) for Selected Drugs
+      </div>
+      ${itemsHtml}
+    </div>
+  `;
 }
 
 function estWeight(){
   const { yrs, mos } = getAges();
   let w = 3.5;
-  if(patientType === 'infant') w = mos <= 12 ? (mos + 9)/2 : 2*((mos/12)+4);
-  else w = yrs <= 5 ? 2*(yrs+4) : (yrs*3)+7;
+  if(patientType === 'infant'){
+    w = mos <= 12 ? (mos + 9)/2 : 2*((mos/12)+4);
+  } else if(patientType === 'adult'){
+    w = patientSex === 'Male' ? 70 : 60;
+  } else {
+    w = yrs <= 5 ? 2*(yrs+4) : (yrs*3)+7;
+  }
   sVal('wt', Math.max(1, w).toFixed(1));
   calc();
 }
 
 function getAges(){
   let yrs = 0, mos = 0;
-  if(patientType === 'child'){
-    yrs = parseFloat(document.getElementById('ay').value) || 0;
-    mos = yrs * 12;
-  } else {
+  if(patientType === 'infant'){
     mos = parseFloat(document.getElementById('am').value) || 0;
     yrs = mos / 12;
+  } else {
+    yrs = parseFloat(document.getElementById('ay').value) || 0;
+    mos = yrs * 12;
   }
   return { yrs, mos };
 }
@@ -690,6 +1123,7 @@ function getSortedCategories(){
 function getDrugDisplayName(d){
   if(d === 'Glyco_rev') return 'Glycopyrollate (Rev)';
   if(d === 'Loxicard_IV') return 'IV Lignocaine (Loxicard)';
+  if(d === 'PCM_Supp') return 'Paracetamol Suppository';
   return d;
 }
 
@@ -723,27 +1157,91 @@ function roundToHalf(val){
   return (Math.round(val * 2) / 2).toFixed(1);
 }
 
+// Compute Predicted Body Weight (PBW) using height (or sex-based estimated height)
+function getPBW(wt){
+  const htInput = parseFloat(document.getElementById('ht').value);
+  const htCm = !isNaN(htInput) && htInput > 0 ? htInput : (patientSex === 'Male' ? 170 : 158);
+  if(patientType === 'adult'){
+    const base = patientSex === 'Male' ? 50 : 45.5;
+    const pbw = Math.max(35, base + 0.91 * (htCm - 152.4));
+    return { pbw, htCm, isEst: isNaN(htInput) || htInput <= 0 };
+  }
+  // Pediatric PBW fallback when height is not entered: use weight if > 0
+  return { pbw: wt > 0 ? wt : 0, htCm: null, isEst: true };
+}
+
+function getObesityContext(wt){
+  if(patientType !== 'adult' || wt <= 0) return { isObese: false, bmi: null, estHt: null, scalars: null };
+
+  const htInput = parseFloat(document.getElementById('ht').value);
+  const estHt = !isNaN(htInput) && htInput > 0 ? htInput : (patientSex === 'Male' ? 170 : 158);
+  const htM = estHt / 100;
+  const bmi = wt / (htM * htM);
+  const isObese = bmi >= 30;
+
+  const ibw = Math.max(35, patientSex === 'Male' ? (estHt - 100) : (estHt - 105));
+  const lbw = patientSex === 'Male'
+    ? (9270 * wt) / (6680 + (216 * bmi))
+    : (9270 * wt) / (8780 + (244 * bmi));
+
+  const abw = (cFactor) => ibw + (cFactor || 0.4) * (wt - ibw);
+
+  return {
+    isObese,
+    hasUserHeight: !isNaN(htInput) && htInput > 0,
+    estHt,
+    bmi,
+    scalars: { TBW: wt, IBW: ibw, LBW: lbw, abw }
+  };
+}
+
+function toggleScalar(sc){
+  if(activeScalars.has(sc)){
+    if(activeScalars.size > 1) activeScalars.delete(sc);
+  } else {
+    activeScalars.add(sc);
+  }
+  document.querySelectorAll('#scalarChips .scalar-chip').forEach(el => {
+    const key = el.getAttribute('data-sc');
+    el.className = 'scalar-chip' + (activeScalars.has(key) ? ' on' : '');
+  });
+  renderGA();
+}
+
 function calc(){
   const { yrs, mos } = getAges();
   const wt = parseFloat(document.getElementById('wt').value) || 0;
 
-  // Header Badge
   const sexInitial = patientSex === 'Male' ? 'M' : 'F';
-  sText('sumBadge', `${sexInitial} | ${patientType==='child' ? (yrs>0?yrs+' yr':'-- yr') : (mos>0?mos+' mo':'-- mo')} | ${wt>0?wt+' kg':'-- kg'}`);
+  let ageBadge = '--';
+  if(patientType === 'infant') ageBadge = mos > 0 ? mos + ' mo' : '-- mo';
+  else ageBadge = yrs > 0 ? yrs + ' yr' : '-- yr';
+  sText('sumBadge', `${sexInitial} | ${ageBadge} | ${wt>0?wt+' kg':'-- kg'}`);
 
-  // Atropine visibility (< 2 years only)
   const atroPill = document.getElementById('pill_Atropine');
   if(atroPill){
-    if(yrs < 2 && (yrs > 0 || mos > 0)){
+    if(patientType !== 'adult' && yrs < 2 && (yrs > 0 || mos > 0)){
       atroPill.style.display = 'inline-block';
     } else {
       atroPill.style.display = 'none';
       selDrugs.delete('Atropine');
+      delete drugDoseTypes['Atropine'];
       atroPill.classList.remove('sel');
     }
   }
 
-  // Prematurity correction
+  const suppPill = document.getElementById('pill_PCM_Supp');
+  if(suppPill){
+    if(patientType === 'adult'){
+      suppPill.style.display = 'none';
+      selDrugs.delete('PCM_Supp');
+      delete drugDoseTypes['PCM_Supp'];
+      suppPill.classList.remove('sel');
+    } else {
+      suppPill.style.display = 'inline-block';
+    }
+  }
+
   const ga = parseFloat(document.getElementById('ga').value);
   if(patientType === 'infant' && !isNaN(ga) && ga < 40 && mos > 0){
     const pw = 40 - ga;
@@ -752,15 +1250,71 @@ function calc(){
     sText('corrTxt', '--');
   }
 
+  const obCtx = getObesityContext(wt);
+  const bmiEl = document.getElementById('bmiSummary');
+  const obBox = document.getElementById('obesityScalarsBox');
+  if(patientType === 'adult' && bmiEl){
+    if(wt > 0){
+      const statusTxt = obCtx.isObese
+        ? '<span style="color:#dc2626;font-weight:800">Obese (WHO BMI ≥ 30)</span>'
+        : (obCtx.bmi >= 25 ? '<span style="color:#d97706;font-weight:700">Overweight</span>' : '<span style="color:#16a34a;font-weight:700">Normal BMI</span>');
+      bmiEl.innerHTML = `${obCtx.hasUserHeight ? 'Calculated' : 'Estimated'} Ht: <strong>${obCtx.estHt.toFixed(0)} cm</strong> | ${obCtx.hasUserHeight ? 'Calculated' : 'Estimated'} BMI: <strong>${obCtx.bmi.toFixed(1)} kg/m²</strong> (${statusTxt})`;
+    } else {
+      bmiEl.innerHTML = 'Estimated Height & BMI: Enter weight to estimate';
+    }
+    if(obBox){
+      obBox.style.display = obCtx.isObese ? 'block' : 'none';
+      if(obCtx.isObese){
+        sHtml('scalarMetrics', `TBW: <strong>${obCtx.scalars.TBW.toFixed(1)} kg</strong> | IBW (Broca): <strong>${obCtx.scalars.IBW.toFixed(1)} kg</strong> | LBW: <strong>${obCtx.scalars.LBW.toFixed(1)} kg</strong> | ABW (0.4): <strong>${obCtx.scalars.abw(0.4).toFixed(1)} kg</strong>`);
+      }
+    }
+  }
+
   calcEquipment(yrs, mos, wt);
   renderGA(wt);
   calcLocal(wt);
   calcEmerg(wt);
+  calcInfusions(wt);
 }
 
 function calcEquipment(yrs, mos, wt){
+  const rowUncuffed = document.getElementById('rowEttUncuffed');
+  const rowRr = document.getElementById('rowRr');
+  const rowHr = document.getElementById('rowHr');
+  const cardCaudal = document.getElementById('cardCaudal');
+  const pbwInfo = getPBW(wt);
+
+  if(cardCaudal){
+    cardCaudal.style.display = patientType === 'adult' ? 'none' : 'block';
+  }
+
+  if(patientType === 'adult'){
+    if(rowUncuffed) rowUncuffed.style.display = 'none';
+    if(rowRr) rowRr.style.display = 'none';
+    if(rowHr) rowHr.style.display = 'none';
+
+    const ettCuffedAdult = patientSex === 'Male' ? '7.5 – 8.5 mm ID (Cuffed)' : '7.0 – 7.5 mm ID (Cuffed)';
+    const ettDepthAdult = patientSex === 'Male' ? '22 – 24 cm (Oral)' : '20 – 22 cm (Oral)';
+    const adultBlade = patientSex === 'Male' ? 'Mac 4' : 'Mac 3';
+
+    sText('eqM', 'Sz 4 / 5 (Adult)');
+    sText('eqA', 'Size 3–4 (90–100 mm)');
+    sText('eqB', adultBlade);
+    sHtml('eqEc', `<strong>${ettCuffedAdult}</strong>`);
+    sText('subEc', `Adult standard by sex (${patientSex})`);
+    sText('eqEd', ettDepthAdult);
+    sText('subEd', `Adult oral lip reference (${patientSex})`);
+    sText('eqVt', `${Math.round(pbwInfo.pbw*6)} - ${Math.round(pbwInfo.pbw*8)} mL`);
+    sText('subVt', `6 - 8 mL/kg PBW (${pbwInfo.pbw.toFixed(1)} kg${pbwInfo.isEst ? ' est.' : ''})`);
+    sText('eqFluid', wt > 0 ? `${Math.round(40 + (10*2) + Math.max(0, wt-20)*1)} mL/hr` : '--');
+    return;
+  }
+
+  if(rowUncuffed) rowUncuffed.style.display = 'flex';
+  if(rowRr) rowRr.style.display = 'flex';
+  if(rowHr) rowHr.style.display = 'flex';
+
   let mask = mos < 1 ? "Sz 00/0" : mos <= 12 ? "Sz 1" : yrs <= 3 ? "Sz 2" : yrs <= 8 ? "Sz 3" : "Sz 4";
-  
   let o = "--";
   if(mos < 1) o = 'Size 000 (40mm) <span class="badge-c" style="background:#fbcfe8;color:#9d174d">Pink</span>';
   else if(mos <= 12) o = 'Size 00 (50mm) <span class="badge-c" style="background:#bfdbfe;color:#1e40af">Blue</span>';
@@ -792,9 +1346,19 @@ function calcEquipment(yrs, mos, wt){
   sHtml('eqEu', uncuffedDisplay);
   sHtml('eqEc', cuffedDisplay);
   sText('eqEd', depth);
-  sText('eqVt', wt > 0 ? `${Math.round(wt*6)} - ${Math.round(wt*8)} mL` : '--');
+  sText('eqVt', wt > 0 ? `${Math.round(pbwInfo.pbw*6)} - ${Math.round(pbwInfo.pbw*8)} mL` : '--');
+  sText('subVt', wt > 0 ? `6 - 8 mL/kg PBW (${pbwInfo.pbw.toFixed(1)} kg)` : '6 - 8 mL/kg PBW');
   sText('eqRr', mos < 1 ? "40-50" : mos <= 12 ? "30-40" : yrs <= 4 ? "24-30" : yrs <= 10 ? "18-24" : "12-16");
   sText('eqHr', yrs > 0 ? `${maxHr} bpm` : (mos <= 12 ? '160 bpm' : '140 bpm'));
+
+  let fluidHr = 0;
+  if(wt > 0){
+    const w1 = Math.min(wt, 10) * 4;
+    const w2 = Math.max(0, Math.min(wt - 10, 10)) * 2;
+    const w3 = Math.max(0, wt - 20) * 1;
+    fluidHr = Math.round(w1 + w2 + w3);
+  }
+  sText('eqFluid', wt > 0 ? `${fluidHr} mL/hr` : '--');
 
   sText('subEu', `Formula: (Age/4) + ${cfgFormulas.uncuffedK}`);
   sText('subEc', `Formula: (Age/4) + ${cfgFormulas.cuffedK}`);
@@ -802,8 +1366,40 @@ function calcEquipment(yrs, mos, wt){
   sText('subHr', `Formula: ${cfgFormulas.hrBase} - Age`);
 }
 
-// Helper to format single value or min-max dose range cleanly
-function formatDoseValue(minPerKg, maxPerKg, unit, wt, minCap, maxCap){
+function calcInfusions(wt){
+  if(wt <= 0){
+    ['infNad','infAdr','infPhe','infLab'].forEach(id => sText(id, '--'));
+    return;
+  }
+  sText('infNad', `${(wt*0.02).toFixed(2)} – ${(wt*0.5).toFixed(2)} mcg/min`);
+  sText('infAdr', `${(wt*0.02).toFixed(2)} – ${(wt*0.5).toFixed(2)} mcg/min`);
+  sText('infPhe', `${(wt*1).toFixed(0)} – ${(wt*2).toFixed(0)} mcg IV`);
+  sText('infLab', `${Math.min(wt*0.2, 20).toFixed(1)} – ${Math.min(wt*0.5, 20).toFixed(1)} mg IV`);
+}
+
+function getPrepForDrug(d){
+  const list = FORMULARY_PREPS[d];
+  if(!list || list.length === 0) return null;
+  const chosenId = selPreps[d];
+  return list.find(p => p.id === chosenId) || list[0];
+}
+
+function formatMlForDose(vMin, vMax, unit, drugName){
+  if(!showMl) return '';
+  const prep = getPrepForDrug(drugName);
+  if(!prep || !prep.mgPerMl) return '';
+
+  const toMg = (val) => unit.startsWith('mcg') ? (val / 1000) : val;
+  const mlMin = toMg(vMin) / prep.mgPerMl;
+  const mlMax = toMg(vMax) / prep.mgPerMl;
+
+  const fmtMl = (m) => m < 1 ? m.toFixed(2) : m.toFixed(1).replace(/\.0$/, '');
+  const rangeStr = Math.abs(mlMin - mlMax) < 0.001 ? `${fmtMl(mlMin)} mL` : `${fmtMl(mlMin)} – ${fmtMl(mlMax)} mL`;
+  const suffix = unit.includes('/min') ? '/min' : (unit.includes('/hr') ? '/hr' : '');
+  return `<span class="ml-tag">Vol: ${rangeStr}${suffix}</span>`;
+}
+
+function formatDoseValue(minPerKg, maxPerKg, unit, wt, minCap, maxCap, drugName){
   if(wt <= 0) return "--";
   let vMin = minPerKg * wt;
   let vMax = (maxPerKg !== undefined && maxPerKg !== null ? maxPerKg : minPerKg) * wt;
@@ -824,44 +1420,85 @@ function formatDoseValue(minPerKg, maxPerKg, unit, wt, minCap, maxCap){
     return v.toFixed(1).replace(/\.0$/, '');
   };
 
-  if(Math.abs(vMin - vMax) < 0.0001){
-    return `${fmt(vMin)} ${unit}`;
-  }
-  return `${fmt(vMin)} – ${fmt(vMax)} ${unit}`;
+  const doseStr = Math.abs(vMin - vMax) < 0.0001 ? `${fmt(vMin)} ${unit}` : `${fmt(vMin)} – ${fmt(vMax)} ${unit}`;
+  const mlHtml = formatMlForDose(vMin, vMax, unit, drugName);
+  return `${doseStr}${mlHtml}`;
 }
 
-// Render 2-Column Induction & Maintenance Section
-function renderInductionMaintenanceHTML(item, wt){
-  if(!item.ind && !item.maint) return '';
+function renderObesityScalarBreakdown(drugName, wt){
+  const obCtx = getObesityContext(wt);
+  if(!obCtx.isObese) return '';
+  const map = OBESITY_DRUG_SCALARS[drugName];
+  if(!map) return '';
+  const item = cfgDoses[drugName];
+  if(!item) return '';
 
-  const renderLines = (arr) => {
-    if(!arr || arr.length === 0) return '<span style="color:var(--mut)">--</span>';
-    return arr.map(entry => {
-      if(entry.fixedText){
-        return `<div><strong>${entry.lbl}:</strong> ${entry.fixedText}</div>`;
-      }
+  const allScalars = Array.from(new Set([...(map.ind || []), ...(map.maint || [])])).filter(s => activeScalars.has(s));
+  if(allScalars.length === 0) return '';
+
+  const lines = allScalars.map(sc => {
+    let effWt = wt;
+    if(sc === 'IBW') effWt = obCtx.scalars.IBW;
+    else if(sc === 'LBW') effWt = obCtx.scalars.LBW;
+    else if(sc === 'ABW') effWt = obCtx.scalars.abw(map.c || 0.4);
+    const valStr = formatDoseValue(item.minD, item.maxD, item.u, effWt, item.minCap, item.maxCap, drugName);
+    return `<div><strong>${sc}</strong> (${effWt.toFixed(1)} kg): ${valStr}</div>`;
+  }).join('');
+
+  return `<div style="margin-top:6px;padding:6px;background:#fffbeb;border:1px solid #fde68a;border-radius:5px;font-size:0.7rem;color:#78350f">
+    <div style="font-weight:800;margin-bottom:2px">Obesity Scalar Doses:</div>
+    ${lines}
+  </div>`;
+}
+
+// Render ONLY the dose types explicitly chosen by the user on the Input page
+function renderChosenDoseTypesHTML(drugName, item, wt){
+  if(!item.types) return '';
+  const activeSet = ensureDrugTypes(drugName);
+  if(activeSet.size === 0) return '';
+
+  const indKeys = ['ind', 'tivaLoad', 'preempt', 'im'].filter(k => activeSet.has(k) && item.types[k]);
+  const maintKeys = ['maintBolus', 'tivaMaint', 'sedation'].filter(k => activeSet.has(k) && item.types[k]);
+
+  if(indKeys.length === 0 && maintKeys.length === 0) return '';
+
+  const renderGroup = (keys) => keys.map(k => {
+    const typeLabel = DOSE_TYPES.find(t => t.key === k)?.label || k;
+    return item.types[k].map(entry => {
       const calcRange = wt > 0
-        ? formatDoseValue(entry.min, entry.max, entry.u, wt)
+        ? formatDoseValue(entry.min, entry.max, entry.u, wt, entry.minCap, entry.maxCap, drugName)
         : (entry.min === entry.max ? `${entry.min} ${entry.u}/kg` : `${entry.min}–${entry.max} ${entry.u}/kg`);
-      return `<div style="margin-bottom:2px"><strong>${entry.lbl}:</strong> <span style="color:#0f172a;font-weight:700">${calcRange}</span></div>`;
+      return `<div style="margin-bottom:3px"><span style="font-size:0.65rem;color:#0369a1;font-weight:700">[${typeLabel}]</span> <strong>${entry.lbl}:</strong> <span style="color:#0f172a;font-weight:700">${calcRange}</span></div>`;
     }).join('');
-  };
+  }).join('');
 
-  return `
-    <div class="im-grid">
-      <div class="im-col">
-        <div class="im-title">Induction</div>
-        <div class="im-body">${renderLines(item.ind)}</div>
+  if(indKeys.length > 0 && maintKeys.length > 0){
+    return `
+      <div class="im-grid">
+        <div class="im-col">
+          <div class="im-title">Induction / Loading</div>
+          <div class="im-body">${renderGroup(indKeys)}</div>
+        </div>
+        <div class="im-col">
+          <div class="im-title">Maintenance / Other</div>
+          <div class="im-body">${renderGroup(maintKeys)}</div>
+        </div>
       </div>
+    `;
+  }
+
+  const singleKeys = indKeys.length > 0 ? indKeys : maintKeys;
+  const singleTitle = indKeys.length > 0 ? 'Selected Induction / Loading Doses' : 'Selected Maintenance / Other Doses';
+  return `
+    <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #cbd5e1">
       <div class="im-col">
-        <div class="im-title">Maintenance</div>
-        <div class="im-body">${renderLines(item.maint)}</div>
+        <div class="im-title">${singleTitle}</div>
+        <div class="im-body">${renderGroup(singleKeys)}</div>
       </div>
     </div>
   `;
 }
 
-// Build a Single Drug Card
 function createDrugCard(d, wt, isSel){
   const item = cfgDoses[d];
   if(!item) return null;
@@ -870,10 +1507,13 @@ function createDrugCard(d, wt, isSel){
   const maxVal = item.maxD !== undefined ? item.maxD : minVal;
 
   const doseTxt = wt > 0
-    ? formatDoseValue(minVal, maxVal, item.u, wt, item.minCap, item.maxCap)
+    ? formatDoseValue(minVal, maxVal, item.u, wt, item.minCap, item.maxCap, d)
     : (minVal === maxVal ? `${minVal} ${item.u}/kg` : `${minVal}–${maxVal} ${item.u}/kg`);
 
-  const imHtml = renderInductionMaintenanceHTML(item, wt);
+  const prep = getPrepForDrug(d);
+  const prepNote = showMl && prep ? `<div style="font-size:0.66rem;color:#059669;margin-top:2px">Prep: ${prep.label}</div>` : '';
+  const chosenTypesHtml = isSel ? renderChosenDoseTypesHTML(d, item, wt) : '';
+  const obHtml = renderObesityScalarBreakdown(d, wt);
 
   const card = document.createElement('div');
   card.className = `dcard ${isSel ? 'sel' : ''}`;
@@ -883,12 +1523,27 @@ function createDrugCard(d, wt, isSel){
       <span style="font-size:0.88rem;font-weight:800;color:var(--prim);text-align:right">${doseTxt}</span>
     </div>
     <small style="color:var(--mut);font-size:0.7rem;display:block;margin-top:2px">${item.desc || (minVal === maxVal ? `${minVal} ${item.u}/kg` : `${minVal}–${maxVal} ${item.u}/kg`)}</small>
-    ${imHtml}
+    ${prepNote}
+    ${chosenTypesHtml}
+    ${obHtml}
   `;
   return card;
 }
 
-// Render GA Drugs: First ALL Chosen Drugs, Then ALL Non-Chosen Drugs Below
+function isDrugAllowedForPatient(d, yrs){
+  const item = cfgDoses[d];
+  if(!item) return false;
+  if(patientType === 'adult' && item.pedOnly) return false;
+  if(d === 'Atropine' && (patientType === 'adult' || yrs >= 2)) return false;
+  return true;
+}
+
+function toggleUnchosenSection(){
+  unchosenExpanded = !unchosenExpanded;
+  renderGA();
+}
+
+// Render GA Drugs: Chosen Drugs First, Unselected Drugs Collapsed by Default
 function renderGA(wt = parseFloat(document.getElementById('wt').value) || 0){
   const c = document.getElementById('gaCategoryContainer');
   if(!c) return;
@@ -896,11 +1551,11 @@ function renderGA(wt = parseFloat(document.getElementById('wt').value) || 0){
   const { yrs } = getAges();
   const sortedCats = getSortedCategories();
 
-  // 1. CHOSEN DRUGS SECTION (Top)
+  // 1. CHOSEN DRUGS SECTION
   let chosenCount = 0;
   const chosenWrapper = document.createElement('div');
   sortedCats.forEach(cat => {
-    const drugs = (cat.drugs || []).filter(d => !(d === 'Atropine' && yrs >= 2) && selDrugs.has(d));
+    const drugs = (cat.drugs || []).filter(d => isDrugAllowedForPatient(d, yrs) && selDrugs.has(d));
     if(drugs.length === 0) return;
     chosenCount += drugs.length;
 
@@ -924,13 +1579,21 @@ function renderGA(wt = parseFloat(document.getElementById('wt').value) || 0){
     chosenHdr.innerText = `★ Selected Drugs (${chosenCount})`;
     c.appendChild(chosenHdr);
     c.appendChild(chosenWrapper);
+  } else {
+    const emptyNote = document.createElement('div');
+    emptyNote.className = 'card';
+    emptyNote.style.cssText = 'font-size:0.78rem;color:var(--mut);text-align:center';
+    emptyNote.innerText = 'No drugs selected on Inputs tab yet.';
+    c.appendChild(emptyNote);
   }
 
-  // 2. NON-CHOSEN DRUGS SECTION (Below)
+  // 2. UNSELECTED DRUGS COLLAPSIBLE SECTION
   let unchosenCount = 0;
   const unchosenWrapper = document.createElement('div');
+  unchosenWrapper.style.display = unchosenExpanded ? 'block' : 'none';
+
   sortedCats.forEach(cat => {
-    const drugs = (cat.drugs || []).filter(d => !(d === 'Atropine' && yrs >= 2) && !selDrugs.has(d));
+    const drugs = (cat.drugs || []).filter(d => isDrugAllowedForPatient(d, yrs) && !selDrugs.has(d));
     if(drugs.length === 0) return;
     unchosenCount += drugs.length;
 
@@ -949,10 +1612,12 @@ function renderGA(wt = parseFloat(document.getElementById('wt').value) || 0){
   });
 
   if(unchosenCount > 0){
-    const unchosenHdr = document.createElement('div');
-    unchosenHdr.className = 'sec-banner sec-unchosen';
-    unchosenHdr.innerText = chosenCount > 0 ? `Other Available Drugs (${unchosenCount})` : `All Formulary Drugs (${unchosenCount})`;
-    c.appendChild(unchosenHdr);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sec-banner sec-unchosen-btn';
+    btn.onclick = toggleUnchosenSection;
+    btn.innerHTML = `<span>Unselected Drugs (${unchosenCount})</span><span>${unchosenExpanded ? '▲ Hide' : '▼ Expand'}</span>`;
+    c.appendChild(btn);
     c.appendChild(unchosenWrapper);
   }
 }
@@ -977,26 +1642,49 @@ function calcEmerg(wt){
     ['emgAdrCa','emgAdrAnaIm','emgAdrAnaIv','emgAdrEt','emgLarynSux','emgBronchoHydro','emgLipid','emAtr','emEph'].forEach(id => sText(id, '--'));
     return;
   }
-  // Adrenaline
   sText('emgAdrCa', `${(wt*10).toFixed(0)} mcg (${(wt*0.1).toFixed(2)} mL 1:10,000)`);
-  
-  const imAnaph = Math.min(wt * 10, 500);
+  const maxIm = patientType === 'adult' ? 500 : 300;
+  const imAnaph = Math.min(wt * 10, maxIm);
   sText('emgAdrAnaIm', `${imAnaph.toFixed(0)} mcg (${(imAnaph/1000).toFixed(2)} mL 1:1,000)`);
   sText('emgAdrAnaIv', `${(wt*1).toFixed(0)} mcg (${(wt*0.1).toFixed(1)} mL 1:100,000)`);
   sText('emgAdrEt', `${(wt*50).toFixed(0)}–${(wt*100).toFixed(0)} mcg (${(wt*0.5).toFixed(1)}–${(wt*1.0).toFixed(1)} mL 1:10,000)`);
 
-  // Crisis complications
   sText('emgLarynSux', `IV: ${(wt*1.5).toFixed(1)}–${(wt*2).toFixed(1)} mg | IM: ${(wt*3).toFixed(1)}–${(wt*4).toFixed(1)} mg`);
   sText('emgBronchoHydro', `${(wt*4).toFixed(0)} mg IV`);
   sText('emgLipid', `${(wt*1.5).toFixed(1)} mL bolus; ${(wt*0.25).toFixed(1)} mL/min infusion`);
 
-  // Resus Drugs
   let at = Math.min(Math.max(wt*0.02, 0.1), 0.5);
   sText('emAtr', `${at.toFixed(2)} mg IV`);
   sText('emEph', `${(wt*0.15).toFixed(1)} mg IV`);
 }
 
-// Category Management in Settings
+function renderPrepSelector(){
+  const c = document.getElementById('prepSelectorList');
+  if(!c) return;
+  c.innerHTML = '';
+
+  Object.keys(FORMULARY_PREPS).forEach(d => {
+    const opts = FORMULARY_PREPS[d];
+    if(!opts || opts.length === 0) return;
+    const currentId = selPreps[d] || opts[0].id;
+
+    const row = document.createElement('div');
+    row.className = 'prep-row';
+    const optionsHtml = opts.map(o => `<option value="${o.id}" ${o.id === currentId ? 'selected' : ''}>${o.label}</option>`).join('');
+    row.innerHTML = `
+      <span style="font-size:0.74rem;font-weight:700;min-width:105px">${getDrugDisplayName(d)}</span>
+      <select style="font-size:0.72rem;padding:5px 6px;flex:1" onchange="setDrugPrep('${d}', this.value)">${optionsHtml}</select>
+    `;
+    c.appendChild(row);
+  });
+}
+
+function setDrugPrep(drug, prepId){
+  selPreps[drug] = prepId;
+  localStorage.setItem('pPreps_v8', JSON.stringify(selPreps));
+  calc();
+}
+
 function renderCategoryOrderManager(){
   const c = document.getElementById('catOrderList');
   if(!c) return;
@@ -1024,7 +1712,7 @@ function saveCategoryOrder(){
       cat.order = parseInt(el.value);
     }
   });
-  localStorage.setItem('pCats_v6', JSON.stringify(drugCats));
+  localStorage.setItem('pCats_v8', JSON.stringify(drugCats));
   buildPillSelector();
   renderGA();
   renderCategoryOrderManager();
@@ -1050,7 +1738,7 @@ function addNewCategory(){
     drugs: []
   });
 
-  localStorage.setItem('pCats_v6', JSON.stringify(drugCats));
+  localStorage.setItem('pCats_v8', JSON.stringify(drugCats));
   document.getElementById('newCatName').value = '';
   populateCategorySelect();
   renderCategoryOrderManager();
@@ -1087,7 +1775,8 @@ function addNewDrug(){
     minD: minD,
     maxD: maxD,
     u: unit,
-    desc: minD === maxD ? `${minD} ${unit}/kg` : `${minD} - ${maxD} ${unit}/kg`
+    desc: minD === maxD ? `${minD} ${unit}/kg` : `${minD} - ${maxD} ${unit}/kg`,
+    types: { ind: [{ lbl: "Standard Bolus", min: minD, max: maxD, u: unit }] }
   };
 
   const cat = drugCats.find(c => c.id === catId);
@@ -1095,8 +1784,8 @@ function addNewDrug(){
     cat.drugs.push(name);
   }
 
-  localStorage.setItem('pDoses_v6', JSON.stringify(cfgDoses));
-  localStorage.setItem('pCats_v6', JSON.stringify(drugCats));
+  localStorage.setItem('pDoses_v8', JSON.stringify(cfgDoses));
+  localStorage.setItem('pCats_v8', JSON.stringify(drugCats));
 
   document.getElementById('newDrugName').value = '';
   document.getElementById('newDrugMin').value = '';
@@ -1148,7 +1837,7 @@ function saveDoses(){
       cfgDoses[d].maxD = parseFloat(elMax.value);
     }
   });
-  localStorage.setItem('pDoses_v6', JSON.stringify(cfgDoses));
+  localStorage.setItem('pDoses_v8', JSON.stringify(cfgDoses));
   calc();
   alert('Drug dose ranges saved and updated across app!');
 }
@@ -1156,10 +1845,13 @@ function saveDoses(){
 function restoreDoses(){
   cfgDoses = JSON.parse(JSON.stringify(DEF_DOSES));
   drugCats = JSON.parse(JSON.stringify(DEF_CATS));
-  localStorage.setItem('pDoses_v6', JSON.stringify(cfgDoses));
-  localStorage.setItem('pCats_v6', JSON.stringify(drugCats));
+  selPreps = Object.assign({}, DEF_SELECTED_PREPS);
+  localStorage.setItem('pDoses_v8', JSON.stringify(cfgDoses));
+  localStorage.setItem('pCats_v8', JSON.stringify(drugCats));
+  localStorage.setItem('pPreps_v8', JSON.stringify(selPreps));
   populateCategorySelect();
   renderCategoryOrderManager();
+  renderPrepSelector();
   buildPillSelector();
   renderSettings();
   calc();
@@ -1171,14 +1863,14 @@ function saveFormulas(){
   cfgFormulas.cuffedK = parseFloat(document.getElementById('fEc').value) || 3.5;
   cfgFormulas.depthK = parseFloat(document.getElementById('fEd').value) || 12.0;
   cfgFormulas.hrBase = parseFloat(document.getElementById('fHr').value) || 220;
-  localStorage.setItem('pFormulas_v6', JSON.stringify(cfgFormulas));
+  localStorage.setItem('pFormulas_v8', JSON.stringify(cfgFormulas));
   calc();
   alert('Formulas saved!');
 }
 
 function restoreFormulas(){
   cfgFormulas = Object.assign({}, DEF_FORMULAS);
-  localStorage.setItem('pFormulas_v6', JSON.stringify(cfgFormulas));
+  localStorage.setItem('pFormulas_v8', JSON.stringify(cfgFormulas));
   renderSettings();
   calc();
   alert('Default formulas restored!');
@@ -1218,8 +1910,10 @@ function loadDoc(){
 
 window.onload = function(){
   try {
+    setShowMl(showMl);
     populateCategorySelect();
     renderCategoryOrderManager();
+    renderPrepSelector();
     buildPillSelector();
     loadDoc();
     renderSettings();
