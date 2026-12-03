@@ -32,7 +32,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Prepare web assets and add Android platform
+      - name: Prepare web assets, add Android platform, and generate icons
         run: |
           if [ -f package-lock.json ]; then
             npm ci
@@ -47,6 +47,10 @@ jobs:
           done
           npx cap add android
           npx cap sync android
+          npm install -D @capacitor/assets
+          if [ -f "assets/icon.png" ]; then
+            npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff' --assetPath assets
+          fi
 
       - name: Decode release keystore
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n' | base64 -d > android/app/release.keystore
