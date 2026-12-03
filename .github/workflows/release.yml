@@ -32,13 +32,19 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Install dependencies and add Android platform
+      - name: Prepare web assets and add Android platform
         run: |
           if [ -f package-lock.json ]; then
             npm ci
           else
             npm install
           fi
+          mkdir -p www
+          for item in index.html manifest.json assets; do
+            if [ -e "$item" ]; then
+              cp -r "$item" www/
+            fi
+          done
           npx cap add android
           npx cap sync android
 
