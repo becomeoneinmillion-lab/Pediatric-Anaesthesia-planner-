@@ -48,12 +48,14 @@ jobs:
 
       - name: Inject release signing config into android/app/build.gradle
         run: |
-          node -e '
-            const fs = require("fs");
-            const gradlePath = "android/app/build.gradle";
-            let content = fs.readFileSync(gradlePath, "utf8");
+          python3 - << 'EOF'
+          from pathlib import Path
+          import re
 
-            const signingBlock = `
+          gradle_path = Path("android/app/build.gradle")
+          content = gradle_path.read_text(encoding="utf-8")
+
+          signing_block = """
     signingConfigs {
         release {
             if (System.getenv("KEYSTORE_FILE")) {
@@ -64,19 +66,20 @@ jobs:
             }
         }
     }
-`;
+"""
 
-            if (!content.includes("signingConfigs")) {
-              content = content.replace(/buildTypes\s*\{/, signingBlock + "\n    buildTypes {");
-            }
+          if "signingConfigs" not in content:
+              content = re.sub(r"buildTypes\s*\{", signing_block + "\n    buildTypes {", content, count=1)
 
-            content = content.replace(
-              /(buildTypes\s*\{[\s\S]*?release\s*\{)/,
-              "$1\n            signingConfig signingConfigs.release"
-            );
+          content = re.sub(
+              r"(buildTypes\s*\{[\s\S]*?release\s*\{)",
+              r"\1\n            signingConfig signingConfigs.release",
+              content,
+              count=1,
+          )
 
-            fs.writeFileSync(gradlePath, content, "utf8");
-          '
+          gradle_path.write_text(content, encoding="utf-8")
+          EOF
 
       - name: Assemble signed release APK
         working-directory: android
