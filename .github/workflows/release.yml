@@ -1,4 +1,4 @@
-name: Release APK
+name: Release APK & AAB
 
 on:
   push:
@@ -10,6 +10,14 @@ on:
         description: "Release tag (e.g. v1.0.0)"
         required: true
         default: "v1.0.0"
+      version_code:
+        description: "Play Store Version Code (must increase for every upload)"
+        required: true
+        default: "1"
+      version_name:
+        description: "Version Name (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
 
 permissions:
   contents: write
@@ -24,13 +32,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "20"
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: "17"
 
       - name: Prepare web assets, add Android platform, and generate icons
         run: |
@@ -47,72 +55,94 @@ jobs:
           done
           npx cap add android
           npx cap sync android
-          npm install -D @capacitor/assets
           if [ -f "assets/icon.png" ]; then
+            npm install -D @capacitor/assets
             npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff' --assetPath assets
           fi
 
-      - name: Decode release keystore
-        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n' | base64 -d > android/app/release.keystore
+      - name: Decode and verify release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          mkdir -p android/app
+          printf '%s' "$KEYSTORE_BASE64" | tr -dc 'A-Za-z0-9+/=' | base64 -d > android/app/release.keystore
+          ls -lh android/app/release.keystore
+          file android/app/release.keystore || true
+          keytool -list -keystore android/app/release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS"
 
-      - name: Inject release signing config into android/app/build.gradle
+      - name: Inject release signing config & version into Android app build script
+        env:
+          VERSION_CODE: ${{ inputs.version_code || '1' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.0.0' }}
         run: |
           python3 - << 'EOF'
+          import os
+          import re
           from pathlib import Path
 
-          path = Path("android/app/build.gradle")
-          lines = path.read_text(encoding="utf-8").splitlines()
+          v_code = os.environ.get("VERSION_CODE", "1")
+          v_name = os.environ.get("VERSION_NAME", "1.0.0")
 
-          signing_block = [
-              "    signingConfigs {",
-              "        release {",
-              "            if (System.getenv(\"KEYSTORE_FILE\")) {",
-              "                storeFile file(System.getenv(\"KEYSTORE_FILE\"))",
-              "                storePassword System.getenv(\"KEYSTORE_PASSWORD\")",
-              "                keyAlias System.getenv(\"KEY_ALIAS\")",
-              "                keyPassword System.getenv(\"KEY_PASSWORD\")",
-              "            }",
-              "        }",
-              "    }",
-          ]
+          groovy_path = Path("android/app/build.gradle")
+          kts_path = Path("android/app/build.gradle.kts")
 
-          out = []
-          in_build_types = False
-          brace_depth = 0
-          signing_added = False
-          release_signing_set = False
+          if groovy_path.exists():
+              text = groovy_path.read_text(encoding="utf-8")
+              text = re.sub(r"versionCode\s+\d+", f"versionCode {v_code}", text, count=1)
+              text = re.sub(r'versionName\s+"[^"]+"', f'versionName "{v_name}"', text, count=1)
+              signing_block = "\n".join([
+                  "    signingConfigs {",
+                  "        release {",
+                  "            if (System.getenv(\"KEYSTORE_FILE\")) {",
+                  "                storeFile file(System.getenv(\"KEYSTORE_FILE\"))",
+                  "                storePassword System.getenv(\"KEYSTORE_PASSWORD\")",
+                  "                keyAlias System.getenv(\"KEY_ALIAS\")",
+                  "                keyPassword System.getenv(\"KEY_PASSWORD\")",
+                  "            }",
+                  "        }",
+                  "    }",
+                  "",
+              ])
+              if "signingConfigs {" not in text:
+                  text = re.sub(r"(\n[ \t]*buildTypes\s*\{)", "\n" + signing_block.rstrip("\n") + r"\1", text, count=1)
+              pattern = re.compile(r"(buildTypes\s*\{[\s\S]*?\brelease\s*\{)", re.MULTILINE)
+              if "signingConfig signingConfigs.release" not in text:
+                  text = pattern.sub(r"\1\n            signingConfig signingConfigs.release", text, count=1)
+              groovy_path.write_text(text, encoding="utf-8")
+              print(f"Updated android/app/build.gradle (versionCode={v_code}, versionName={v_name})")
 
-          for line in lines:
-              stripped = line.strip()
-
-              if not signing_added and stripped.startswith("buildTypes") and "{" in stripped:
-                  out.extend(signing_block)
-                  signing_added = True
-
-              if not in_build_types and stripped.startswith("buildTypes") and "{" in stripped:
-                  in_build_types = True
-                  brace_depth = line.count("{") - line.count("}")
-                  out.append(line)
-                  continue
-
-              if in_build_types:
-                  if not release_signing_set and stripped.startswith("release") and "{" in stripped:
-                      out.append(line)
-                      out.append("            signingConfig signingConfigs.release")
-                      release_signing_set = True
-                      brace_depth += line.count("{") - line.count("}")
-                      continue
-
-                  brace_depth += line.count("{") - line.count("}")
-                  if brace_depth <= 0:
-                      in_build_types = False
-
-              out.append(line)
-
-          path.write_text("\n".join(out) + "\n", encoding="utf-8")
+          elif kts_path.exists():
+              text = kts_path.read_text(encoding="utf-8")
+              text = re.sub(r"versionCode\s*=\s*\d+", f"versionCode = {v_code}", text, count=1)
+              text = re.sub(r'versionName\s*=\s*"[^"]+"', f'versionName = "{v_name}"', text, count=1)
+              kts_signing = "\n".join([
+                  "    signingConfigs {",
+                  "        create(\"release\") {",
+                  "            val ksPath = System.getenv(\"KEYSTORE_FILE\")",
+                  "            if (!ksPath.isNullOrBlank()) {",
+                  "                storeFile = file(ksPath)",
+                  "                storePassword = System.getenv(\"KEYSTORE_PASSWORD\")",
+                  "                keyAlias = System.getenv(\"KEY_ALIAS\")",
+                  "                keyPassword = System.getenv(\"KEY_PASSWORD\")",
+                  "            }",
+                  "        }",
+                  "    }",
+                  "",
+              ])
+              if "signingConfigs {" not in text:
+                  text = re.sub(r"(\n[ \t]*buildTypes\s*\{)", "\n" + kts_signing.rstrip("\n") + r"\1", text, count=1)
+              pattern = re.compile(r"(buildTypes\s*\{[\s\S]*?getByName\(\"release\"\)\s*\{)", re.MULTILINE)
+              if "signingConfig = signingConfigs.getByName(\"release\")" not in text:
+                  text = pattern.sub(r"\1\n            signingConfig = signingConfigs.getByName(\"release\")", text, count=1)
+              kts_path.write_text(text, encoding="utf-8")
+              print(f"Updated android/app/build.gradle.kts (versionCode={v_code}, versionName={v_name})")
+          else:
+              raise FileNotFoundError("Neither android/app/build.gradle nor android/app/build.gradle.kts was found")
           EOF
 
-      - name: Assemble signed release APK
+      - name: Assemble signed release APK and AAB
         working-directory: android
         env:
           KEYSTORE_FILE: release.keystore
@@ -121,20 +151,13 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x ./gradlew
-          for attempt in 1 2 3; do
-            if ./gradlew assembleRelease; then
-              break
-            fi
-            echo "Gradle build failed on attempt $attempt, retrying in 15s..."
-            if [ "$attempt" -eq 3 ]; then
-              exit 1
-            fi
-            sleep 15
-          done
+          ./gradlew assembleRelease bundleRelease --stacktrace
 
-      - name: Publish APK to GitHub Releases
-        uses: softprops/action-gh-release@v3
+      - name: Publish APK & AAB to GitHub Releases
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag_name }}
           generate_release_notes: true
-          files: android/app/build/outputs/apk/release/*.apk
+          files: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab
